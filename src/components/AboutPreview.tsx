@@ -17,9 +17,12 @@ const AboutPreview = () => {
             ref={imageRef}
             className={`relative h-[280px] sm:h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden order-2 lg:order-1 animate-on-scroll animate-fade-left ${imageVisible ? 'visible' : ''}`}
           >
-            <img
-              src="https://lh3.googleusercontent.com/p/AF1QipP4NGt8JK-_zmcDeB--zx8EVR8nQUkcypBpMv7U=s680-w680-h510"
-              alt="Adnan Khan - Professional Real Estate Agent"
+            <video
+              src={`${baseUrl}/hero_video.mp4`}
+              autoPlay
+              loop
+              muted
+              playsInline
               className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />

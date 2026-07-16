@@ -171,7 +171,38 @@ const Hero = () => {
         </div>
       ))}
 
-      {/* Content - Changes on scroll - Hide completely on mobile */}
+      {/* Mobile content - simplified, always visible, no scroll-driven fade */}
+      {isMobile && (
+        <div className="relative z-10 flex h-full flex-col items-center justify-end gap-6 px-6 pb-20 text-center">
+          <p
+            className="font-heading font-light text-white"
+            style={{
+              fontSize: '1.15em',
+              lineHeight: 1.5,
+              letterSpacing: '0.06em',
+              textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25), 0 0 0.556em rgba(0, 0, 0, 0.25)',
+            }}
+          >
+            CAMBRIDGE <span className="text-[#999999]">|</span> WATERLOO <span className="text-[#999999]">|</span> TORONTO
+            <br />
+            OAKVILLE <span className="text-[#999999]">|</span> LONDON <span className="text-[#999999]">|</span> MISSISSAUGA
+          </p>
+
+          <a
+            href="/listings"
+            className="group relative bg-transparent font-semibold px-6 py-3 text-sm border border-white overflow-hidden transition-all duration-300"
+            style={{
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              letterSpacing: '0.05em',
+            }}
+          >
+            <span className="relative z-10 inline-block text-white">FIND YOUR DREAM HOME</span>
+            <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </a>
+        </div>
+      )}
+
+      {/* Content - Changes on scroll - Desktop only */}
       {!isMobile && (
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
           {/* City Names - Visible at top, fades out on scroll */}
