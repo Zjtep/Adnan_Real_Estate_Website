@@ -7,7 +7,11 @@ import Footer from '../components/Footer';
 import LeadCapturePopup from '../components/LeadCapturePopup';
 import { Toaster } from '../components/ui/sonner';
 
-const { pageClass = '' } = Astro.props;
+const {
+  pageClass = '',
+  title = "Adnan Khan Realty - Real Estate in Cambridge, Ontario",
+  description = "Cambridge & Ontario's Trusted Real Estate Specialist. Expert guidance for buying and selling properties.",
+} = Astro.props;
 ---
 
 <html lang="en" class={pageClass}>
@@ -16,8 +20,8 @@ const { pageClass = '' } = Astro.props;
 <link rel="icon" type="image/png" href="/favicon.ico" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <meta name="generator" content={Astro.generator} />
-<title>Adnan Khan Realty - Real Estate in Cambridge, Ontario</title>
-<meta name="description" content="Cambridge & Ontario's Trusted Real Estate Specialist. Expert guidance for buying and selling properties." />
+<title>{title}</title>
+<meta name="description" content={description} />
 <!-- Preload critical fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

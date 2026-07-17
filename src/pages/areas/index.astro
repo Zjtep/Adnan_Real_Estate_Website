@@ -1,0 +1,21 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import AreasHero from '../../components/AreasHero';
+import AreasOverview from '../../components/AreasOverview';
+import AreasGrid from '../../components/AreasGrid';
+import ContactCTA from '../../components/ContactCTA';
+import PageLoader from '../../components/PageLoader';
+---
+
+<MainLayout
+  pageClass="areas"
+  title="Areas I Serve - Cambridge, Waterloo Region, GTA & Southwestern Ontario | Adnan Khan"
+  description="Adnan Khan works with buyers and sellers across Cambridge, Waterloo, Toronto, Oakville, London, and Mississauga. See how coverage works in each region."
+>
+  <PageLoader client:only="react">
+    <AreasHero client:only="react" />
+    <AreasOverview client:only="react" />
+    <AreasGrid client:only="react" />
+    <ContactCTA client:only="react" />
+  </PageLoader>
+</MainLayout>

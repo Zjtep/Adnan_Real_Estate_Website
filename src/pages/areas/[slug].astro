@@ -1,0 +1,25 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import AreaPageTemplate from '../../components/AreaPageTemplate';
+import PageLoader from '../../components/PageLoader';
+import { areas, getAreaBySlug } from '../../data/areas';
+
+const { slug } = Astro.params;
+const area = getAreaBySlug(slug ?? '');
+
+if (!area) {
+  return new Response(null, { status: 404 });
+}
+
+const otherAreas = areas.filter((a) => a.slug !== area.slug);
+---
+
+<MainLayout
+  pageClass="area-detail"
+  title={`${area.name} Real Estate Agent | Adnan Khan`}
+  description={`Buying or selling in ${area.name}, Ontario? See how Adnan Khan works in the ${area.region} and get in touch directly.`}
+>
+  <PageLoader client:only="react">
+    <AreaPageTemplate area={area} otherAreas={otherAreas} client:only="react" />
+  </PageLoader>
+</MainLayout>

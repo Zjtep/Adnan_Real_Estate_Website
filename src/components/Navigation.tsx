@@ -46,6 +46,7 @@ const Navigation = () => {
     { name: 'Featured Listings', href: 'https://www.realtor.ca/map#Sort=6-D&IndividualId=2063458&IncludePins=1&Currency=CAD', external: true },
     { name: 'Buying a Home', href: `${baseUrl}/buyers` },
     { name: 'Selling Your Home', href: `${baseUrl}/sellers` },
+    { name: 'Areas I Serve', href: `${baseUrl}/areas` },
     { name: 'News', href: `${baseUrl}/news` },
     { name: 'Contact', href: `${baseUrl}/contact` }
   ];
