@@ -8,10 +8,10 @@ import PageLoader from '../components/PageLoader';
 ---
 
 <MainLayout pageClass="about">
-  <PageLoader client:only="react">
-    <AboutHero client:only="react" />
-    <AboutStory client:only="react" />
-    <AboutExpertise client:only="react" />
-    <ContactCTA client:only="react" />
+  <PageLoader client:load>
+    <AboutHero client:load />
+    <AboutStory client:load />
+    <AboutExpertise client:load />
+    <ContactCTA client:load />
   </PageLoader>
 </MainLayout>

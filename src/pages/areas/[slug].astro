@@ -19,7 +19,7 @@ const otherAreas = areas.filter((a) => a.slug !== area.slug);
   title={`${area.name} Real Estate Agent | Adnan Khan`}
   description={`Buying or selling in ${area.name}, Ontario? See how Adnan Khan works in the ${area.region} and get in touch directly.`}
 >
-  <PageLoader client:only="react">
-    <AreaPageTemplate area={area} otherAreas={otherAreas} client:only="react" />
+  <PageLoader client:load>
+    <AreaPageTemplate area={area} otherAreas={otherAreas} client:load />
   </PageLoader>
 </MainLayout>

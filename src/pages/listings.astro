@@ -6,8 +6,8 @@ import PageLoader from '../components/PageLoader';
 ---
 
 <MainLayout pageClass="listings">
-  <PageLoader client:only="react">
-    <ListingsHero client:only="react" />
-    <FeaturedListings client:only="react" />
+  <PageLoader client:load>
+    <ListingsHero client:load />
+    <FeaturedListings client:load />
   </PageLoader>
 </MainLayout>

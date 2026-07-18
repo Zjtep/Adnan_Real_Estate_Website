@@ -186,7 +186,7 @@ function generateSlug(title: string): string {
     <section class="py-12 sm:py-16 md:py-20 lg:py-24 bg-gray-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="animate-on-scroll animate-scale">
-          <MarketChart client:only="react" />
+          <MarketChart client:load />
         </div>
       </div>
     </section>
@@ -215,7 +215,7 @@ function generateSlug(title: string): string {
                 excerpt={article.excerpt}
                 category={article.source}
                 slug={article.link || article.slug || generateSlug(article.title)}
-                client:only="react"
+                client:load
               />
             </div>
           ))}

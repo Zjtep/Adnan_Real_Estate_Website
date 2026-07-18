@@ -7,9 +7,9 @@ import PageLoader from '../components/PageLoader';
 ---
 
 <MainLayout pageClass="sellers">
-  <PageLoader client:only="react">
-    <SellersHero client:only="react" />
-    <SellersProcess client:only="react" />
-    <SellersValuation client:only="react" />
+  <PageLoader client:load>
+    <SellersHero client:load />
+    <SellersProcess client:load />
+    <SellersValuation client:load />
   </PageLoader>
 </MainLayout>

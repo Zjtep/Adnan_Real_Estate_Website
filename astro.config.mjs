@@ -1,6 +1,7 @@
 import {defineConfig} from 'astro/config';
 import vercel from '@astrojs/vercel/serverless';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Patches node_modules/vite/dist/client/client.mjs
@@ -46,6 +47,7 @@ function injectDevScript(options = {}) {
 // https://astro.build/config
 export default defineConfig({
   base: '',
+  site: 'https://adnankhanrealty.com',
   output: 'server',
   devToolbar: {
     enabled: false,
@@ -58,6 +60,18 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     react(),
+    sitemap({
+      // areas/[slug] is rendered on-demand (not prerendered), so the
+      // sitemap integration can't discover these routes on its own.
+      customPages: [
+        'cambridge',
+        'waterloo',
+        'toronto',
+        'oakville',
+        'london',
+        'mississauga',
+      ].map((slug) => `https://adnankhanrealty.com/areas/${slug}`),
+    }),
     injectDevScript({scriptPath: '/generated/dev-only.js'}),
   ],
   vite: {

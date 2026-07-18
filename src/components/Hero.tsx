@@ -43,7 +43,7 @@ const Hero = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [fontSize, setFontSize] = useState(2.9);
-  const textRef = useRef<HTMLParagraphElement>(null);
+  const textRef = useRef<HTMLHeadingElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>();
   const lastWidthRef = useRef<number>(0);
@@ -174,7 +174,7 @@ const Hero = () => {
       {/* Mobile content - simplified, always visible, no scroll-driven fade */}
       {isMobile && (
         <div className="relative z-10 flex h-full flex-col items-center justify-end gap-6 px-6 pb-20 text-center">
-          <p
+          <h1
             className="font-heading font-light text-white"
             style={{
               fontSize: '1.15em',
@@ -186,7 +186,7 @@ const Hero = () => {
             CAMBRIDGE <span className="text-[#999999]">|</span> WATERLOO <span className="text-[#999999]">|</span> TORONTO
             <br />
             OAKVILLE <span className="text-[#999999]">|</span> LONDON <span className="text-[#999999]">|</span> MISSISSAUGA
-          </p>
+          </h1>
 
           <a
             href="/listings"
@@ -217,7 +217,7 @@ const Hero = () => {
               alignItems: 'center'
             }}
           >
-            <p 
+            <h1
               ref={textRef}
               style={{
                 fontSize: `${fontSize}em`,
@@ -317,7 +317,7 @@ const Hero = () => {
                 display: 'inline-flex',
                 alignItems: 'center'
               }}>MISSISSAUGA</span>
-            </p>
+            </h1>
           </div>
 
           {/* Button - Fades in on scroll */}

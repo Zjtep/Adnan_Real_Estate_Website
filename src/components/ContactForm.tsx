@@ -79,9 +79,9 @@ const ContactForm = () => {
               <span className="font-body text-xs sm:text-sm tracking-widest text-[#b7b7b7] uppercase">
                 Get In Touch
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-[#0a131e] mt-3 sm:mt-4 mb-4 sm:mb-6">
+              <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-[#0a131e] mt-3 sm:mt-4 mb-4 sm:mb-6">
                 Let's Start a Conversation
-              </h2>
+              </h1>
               <div className="h-px w-12 sm:w-16 bg-[#b7b7b7] mb-4 sm:mb-6" />
               <p className="font-body text-sm sm:text-base lg:text-lg text-[#0e1721] leading-relaxed">
                 Whether you're looking to buy, sell, or simply have questions about the Cambridge real estate market, I'm here to help. Reach out today for a consultation.

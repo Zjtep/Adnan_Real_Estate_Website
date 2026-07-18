@@ -12,10 +12,10 @@ import PageLoader from '../../components/PageLoader';
   title="Areas I Serve - Cambridge, Waterloo Region, GTA & Southwestern Ontario | Adnan Khan"
   description="Adnan Khan works with buyers and sellers across Cambridge, Waterloo, Toronto, Oakville, London, and Mississauga. See how coverage works in each region."
 >
-  <PageLoader client:only="react">
-    <AreasHero client:only="react" />
-    <AreasOverview client:only="react" />
-    <AreasGrid client:only="react" />
-    <ContactCTA client:only="react" />
+  <PageLoader client:load>
+    <AreasHero client:load />
+    <AreasOverview client:load />
+    <AreasGrid client:load />
+    <ContactCTA client:load />
   </PageLoader>
 </MainLayout>

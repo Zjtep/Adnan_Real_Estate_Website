@@ -6,12 +6,35 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import LeadCapturePopup from '../components/LeadCapturePopup';
 import { Toaster } from '../components/ui/sonner';
+import { areas } from '../data/areas';
 
 const {
   pageClass = '',
   title = "Adnan Khan Realty - Real Estate in Cambridge, Ontario",
-  description = "Cambridge & Ontario's Trusted Real Estate Specialist. Expert guidance for buying and selling properties.",
+  description = "Cambridge & Ontario's trusted real estate specialist. Expert guidance buying or selling, neighborhood insights, and personalized market advice from Adnan Khan.",
+  image = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// NOTE: phone number is a placeholder — replace with the real business line.
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: 'Adnan Khan Realty',
+  image,
+  url: 'https://adnankhanrealty.com',
+  telephone: '+1-555-123-4567',
+  email: 'adnan@adnankhanrealty.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cambridge',
+    addressRegion: 'ON',
+    addressCountry: 'CA',
+  },
+  areaServed: areas.map((area) => area.name),
+  priceRange: '$$',
+};
 ---
 
 <html lang="en" class={pageClass}>
@@ -22,6 +45,24 @@ const {
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
 <meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Adnan Khan Realty" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={image} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} is:inline />
+
 <!-- Preload critical fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +95,7 @@ overflow-x: hidden;
 <body class="__DARK_MODE_CLASS__">
 <Navigation client:load />
 <slot />
-<Footer client:only="react" />
+<Footer client:load />
 <LeadCapturePopup client:only="react" delaySeconds={5} />
 <Toaster client:only="react" />
 </body>
