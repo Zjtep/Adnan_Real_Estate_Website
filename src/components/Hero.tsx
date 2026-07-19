@@ -1,39 +1,41 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+
+const cities = ['Cambridge', 'Waterloo', 'Toronto', 'Oakville', 'London', 'Mississauga'];
 
 const slides = [
   {
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1080&q=75',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80&auto=format',
+    mobileImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1080&q=75&auto=format',
     alt: 'Modern Luxury Home Exterior'
   },
   {
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1080&q=75',
+    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80&auto=format',
+    mobileImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1080&q=75&auto=format',
     alt: 'Elegant Living Room Interior'
   },
   {
-    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1080&q=75',
+    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920&q=80&auto=format',
+    mobileImage: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1080&q=75&auto=format',
     alt: 'Beautiful Kitchen Design'
   },
   {
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1080&q=75',
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80&auto=format',
+    mobileImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1080&q=75&auto=format',
     alt: 'Stunning Home at Sunset'
   },
   {
-    image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1920&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1080&q=75',
+    image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1920&q=80&auto=format',
+    mobileImage: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1080&q=75&auto=format',
     alt: 'Contemporary Living Space'
   },
   {
-    image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1920&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1080&q=75',
+    image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1920&q=80&auto=format',
+    mobileImage: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1080&q=75&auto=format',
     alt: 'Luxury Bedroom Suite'
   },
   {
-    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80',
-    mobileImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1080&q=75',
+    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80&auto=format',
+    mobileImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1080&q=75&auto=format',
     alt: 'Elegant Property Exterior'
   }
 ];
@@ -42,11 +44,6 @@ const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [fontSize, setFontSize] = useState(2.9);
-  const textRef = useRef<HTMLHeadingElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number>();
-  const lastWidthRef = useRef<number>(0);
 
   useEffect(() => {
     // Check if mobile
@@ -78,64 +75,6 @@ const Hero = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Dynamic font size adjustment with debouncing
-  useEffect(() => {
-    const adjustFontSize = () => {
-      if (!textRef.current || !containerRef.current || isMobile) return;
-
-      const containerWidth = containerRef.current.offsetWidth;
-      
-      // Only adjust if width actually changed
-      if (Math.abs(containerWidth - lastWidthRef.current) < 5) return;
-      lastWidthRef.current = containerWidth;
-
-      const maxWidth = containerWidth * 0.95;
-      let currentSize = 2.9;
-      
-      // Temporarily hide to prevent flickering during measurement
-      const originalTransition = textRef.current.style.transition;
-      textRef.current.style.transition = 'none';
-      textRef.current.style.fontSize = `${currentSize}em`;
-      
-      // Force reflow
-      textRef.current.offsetWidth;
-      
-      // Keep reducing font size until text fits
-      while (textRef.current.scrollWidth > maxWidth && currentSize > 1) {
-        currentSize -= 0.1;
-        textRef.current.style.fontSize = `${currentSize}em`;
-        textRef.current.offsetWidth; // Force reflow
-      }
-      
-      // Re-enable transition
-      requestAnimationFrame(() => {
-        if (textRef.current) {
-          textRef.current.style.transition = originalTransition;
-          setFontSize(currentSize);
-        }
-      });
-    };
-
-    const debouncedAdjust = () => {
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-      }
-      rafRef.current = requestAnimationFrame(adjustFontSize);
-    };
-
-    // Initial adjustment
-    adjustFontSize();
-    
-    window.addEventListener('resize', debouncedAdjust);
-
-    return () => {
-      window.removeEventListener('resize', debouncedAdjust);
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
-      }
-    };
-  }, [isMobile]);
-
   return (
     <section className="relative w-full overflow-hidden bg-gray-900 h-screen">
       {/* Image Backgrounds */}
@@ -158,6 +97,8 @@ const Hero = () => {
             <img
               src={slide.image}
               alt={slide.alt}
+              width={1920}
+              height={1080}
               className="h-full w-full object-cover"
               loading={index === 0 ? 'eager' : 'lazy'}
               style={{
@@ -173,20 +114,39 @@ const Hero = () => {
 
       {/* Mobile content - simplified, always visible, no scroll-driven fade */}
       {isMobile && (
-        <div className="relative z-10 flex h-full flex-col items-center justify-end gap-6 px-6 pb-20 text-center">
-          <h1
-            className="font-heading font-light text-white"
-            style={{
-              fontSize: '1.15em',
-              lineHeight: 1.5,
-              letterSpacing: '0.06em',
-              textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25), 0 0 0.556em rgba(0, 0, 0, 0.25)',
-            }}
-          >
-            CAMBRIDGE <span className="text-[#999999]">|</span> WATERLOO <span className="text-[#999999]">|</span> TORONTO
-            <br />
-            OAKVILLE <span className="text-[#999999]">|</span> LONDON <span className="text-[#999999]">|</span> MISSISSAUGA
-          </h1>
+        <div className="relative z-10 flex h-full flex-col items-center justify-end gap-5 px-6 pb-20 text-center">
+          <div className="flex flex-col items-center gap-3">
+            <span
+              className="font-heading text-white/70"
+              style={{
+                fontSize: '0.75em',
+                fontWeight: 400,
+                letterSpacing: '0.3em',
+                textTransform: 'uppercase',
+                textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
+              }}
+            >
+              Serving
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-2 px-2">
+              {cities.map((city) => (
+                <span
+                  key={city}
+                  className="font-heading text-white border border-white/40 rounded-full"
+                  style={{
+                    fontSize: '0.85em',
+                    fontWeight: 300,
+                    letterSpacing: '0.04em',
+                    padding: '0.35em 0.9em',
+                    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                    textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
+                  }}
+                >
+                  {city}
+                </span>
+              ))}
+            </div>
+          </div>
 
           <a
             href="/listings"
@@ -206,118 +166,48 @@ const Hero = () => {
       {!isMobile && (
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
           {/* City Names - Visible at top, fades out on scroll */}
-          <div 
-            ref={containerRef}
-            className={`transition-opacity duration-500 ${scrolled ? 'opacity-0' : 'opacity-100'}`}
-            style={{ 
+          <div
+            className={`flex flex-col items-center gap-5 transition-opacity duration-500 ${scrolled ? 'opacity-0' : 'opacity-100'}`}
+            style={{
               paddingTop: '75vh',
               width: '100%',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center'
             }}
           >
-            <h1
-              ref={textRef}
+            <span
+              className="font-heading"
               style={{
-                fontSize: `${fontSize}em`,
-                fontWeight: 300,
-                lineHeight: 1.1,
-                letterSpacing: '0.08em',
-                textAlign: 'center',
-                textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25), 0 0 0.556em rgba(0, 0, 0, 0.25)',
-                display: 'inline-flex',
-                flexWrap: 'nowrap',
-                justifyContent: 'center',
-                alignItems: 'center',
-                padding: '0 0.267em',
-                fontFamily: 'var(--heading-font)',
-                whiteSpace: 'nowrap',
-                margin: 0,
-                willChange: 'font-size'
+                fontSize: '0.9em',
+                fontWeight: 400,
+                letterSpacing: '0.35em',
+                textTransform: 'uppercase',
+                color: 'rgba(255, 255, 255, 0.75)',
+                textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
               }}
             >
-              <span style={{ 
-                color: '#ffffff',
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>CAMBRIDGE</span>
-              <span style={{ 
-                fontWeight: 100, 
-                color: '#999999', 
-                fontSize: '1.2em',
-                margin: '0 0.5em',
-                marginBottom: '0.5rem',
-                lineHeight: 1,
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>|</span>
-              <span style={{ 
-                color: '#ffffff',
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>WATERLOO</span>
-              <span style={{ 
-                fontWeight: 100, 
-                color: '#999999', 
-                fontSize: '1.2em',
-                margin: '0 0.5em',
-                marginBottom: '0.5rem',
-                lineHeight: 1,
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>|</span>
-              <span style={{ 
-                color: '#ffffff',
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>TORONTO</span>
-              <span style={{ 
-                fontWeight: 100, 
-                color: '#999999', 
-                fontSize: '1.2em',
-                margin: '0 0.5em',
-                marginBottom: '0.5rem',
-                lineHeight: 1,
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>|</span>
-              <span style={{ 
-                color: '#ffffff',
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>OAKVILLE</span>
-              <span style={{ 
-                fontWeight: 100, 
-                color: '#999999', 
-                fontSize: '1.2em',
-                margin: '0 0.5em',
-                marginBottom: '0.5rem',
-                lineHeight: 1,
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>|</span>
-              <span style={{ 
-                color: '#ffffff',
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>LONDON</span>
-              <span style={{ 
-                fontWeight: 100, 
-                color: '#999999', 
-                fontSize: '1.2em',
-                margin: '0 0.5em',
-                marginBottom: '0.5rem',
-                lineHeight: 1,
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>|</span>
-              <span style={{ 
-                color: '#ffffff',
-                display: 'inline-flex',
-                alignItems: 'center'
-              }}>MISSISSAUGA</span>
-            </h1>
+              Serving
+            </span>
+            <div
+              className="flex flex-wrap items-center justify-center gap-3 px-6"
+              style={{ maxWidth: '56em' }}
+            >
+              {cities.map((city) => (
+                <span
+                  key={city}
+                  className="font-heading border border-white/40 rounded-full"
+                  style={{
+                    fontSize: '1.1em',
+                    fontWeight: 300,
+                    letterSpacing: '0.06em',
+                    color: '#ffffff',
+                    padding: '0.5em 1.4em',
+                    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                    textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
+                  }}
+                >
+                  {city}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Button - Fades in on scroll */}

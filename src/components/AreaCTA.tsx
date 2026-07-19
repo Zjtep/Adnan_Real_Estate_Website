@@ -16,6 +16,9 @@ const AreaCTA = ({ area }: AreaCTAProps) => {
         <img
           src={area.secondaryImage}
           alt={`${area.name} homes`}
+          width={1200}
+          height={800}
+          loading="lazy"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/60 to-[#0a131e]/80" />

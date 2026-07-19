@@ -15,6 +15,9 @@ const SellersValuation = () => {
             <img
               src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop"
               alt="Home Valuation"
+              width={1200}
+              height={800}
+              loading="lazy"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />

@@ -6,6 +6,30 @@ import AreasPreview from '../components/AreasPreview';
 import AboutPreview from '../components/AboutPreview';
 import LogoCarousel from '../components/LogoCarousel';
 import Testimonials from '../components/Testimonials';
+import FAQSection from '../components/FAQSection';
+
+const homeFAQs = [
+  {
+    question: 'What areas does Adnan Khan serve?',
+    answer: "Adnan works primarily in Cambridge and the Waterloo Region, with additional experience across the Greater Toronto Area, including Toronto, Oakville, and Mississauga, as well as London, Ontario.",
+  },
+  {
+    question: 'How can I see current listings?',
+    answer: "This site doesn't publish a static list of properties, since listings change daily. Instead, Adnan's Realtor.ca profile pulls live MLS data directly, so you're always looking at accurate, up-to-date inventory. You can also reach out directly with your criteria for a personally curated shortlist.",
+  },
+  {
+    question: 'Do you work with both buyers and sellers?',
+    answer: 'Yes. Adnan represents both buyers and sellers throughout Cambridge and the surrounding region, from first-time buyers to experienced sellers and investors.',
+  },
+  {
+    question: "What's the first step if I want to work with you?",
+    answer: "Reach out through the contact form or call/email directly. Adnan will set up a short consultation to understand your goals, timeline, and budget before mapping out next steps.",
+  },
+  {
+    question: 'Is there any cost or obligation to talk with you?',
+    answer: "No. An initial conversation is free and no-obligation, whether you're just starting to explore your options or ready to move forward.",
+  },
+];
 ---
 
 <MainLayout pageClass="home">
@@ -15,4 +39,9 @@ import Testimonials from '../components/Testimonials';
 <AreasPreview client:load />
 <LogoCarousel client:load />
 <Testimonials client:load />
+<FAQSection
+  client:visible
+  heading="Common Questions"
+  items={homeFAQs}
+/>
 </MainLayout>

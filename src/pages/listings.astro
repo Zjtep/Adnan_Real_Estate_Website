@@ -2,12 +2,39 @@
 import MainLayout from '../layouts/main.astro';
 import ListingsHero from '../components/ListingsHero';
 import FeaturedListings from '../components/FeaturedListings';
+import AreasGrid from '../components/AreasGrid';
 import PageLoader from '../components/PageLoader';
+import FAQSection from '../components/FAQSection';
+
+const listingsFAQs = [
+  {
+    question: "Why don't you list properties directly on this page?",
+    answer: "A hand-picked list of listings on a website goes stale the moment something sells or a new property comes on the market. Instead, the links on this page connect to Adnan's Realtor.ca profile, which pulls live inventory straight from the MLS feed.",
+  },
+  {
+    question: 'How current is the information on Realtor.ca?',
+    answer: 'Realtor.ca is operated by the Canadian Real Estate Association and reflects the MLS feed in close to real time, so pricing, status, and photos are accurate as of your visit.',
+  },
+  {
+    question: 'Can I get new listings sent to me automatically?',
+    answer: "Yes. Contact Adnan with your criteria (location, price range, must-haves) and he can set up a personalized search so you're notified as soon as matching properties come on the market.",
+  },
+  {
+    question: "What if I don't see anything in my price range or area?",
+    answer: "Inventory shifts constantly, especially outside Cambridge's core neighborhoods. Reach out directly — Adnan often knows about properties before they're broadly marketed.",
+  },
+];
 ---
 
-<MainLayout pageClass="listings">
+<MainLayout
+  pageClass="listings"
+  title="Property Listings | Adnan Khan Realty, Cambridge Ontario"
+  description="Browse current real estate listings in Cambridge, Ontario and view Adnan Khan's full portfolio of active properties on Realtor.ca."
+>
   <PageLoader client:load>
     <ListingsHero client:load />
     <FeaturedListings client:load />
+    <AreasGrid client:load />
+    <FAQSection client:visible items={listingsFAQs} />
   </PageLoader>
 </MainLayout>

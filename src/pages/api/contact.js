@@ -172,7 +172,7 @@ export async function POST({ request }) {
     `;
 
     const toEmail =
-      process.env.FORM_RECIPIENT || "adnankhanrealtor@gmail.com";
+      process.env.FORM_RECIPIENT || "a.khan@shawrealtygroup.com";
 
     const result = await resend.emails.send({
       from: "Website Leads <leads@sitrixx.com>",

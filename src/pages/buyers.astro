@@ -4,12 +4,41 @@ import BuyersHero from '../components/BuyersHero';
 import BuyersProcess from '../components/BuyersProcess';
 import BuyersWhy from '../components/BuyersWhy';
 import PageLoader from '../components/PageLoader';
+import FAQSection from '../components/FAQSection';
+
+const buyersFAQs = [
+  {
+    question: 'Do I need to be pre-approved before we start looking at homes?',
+    answer: "It's not required to start the conversation, but a mortgage pre-approval helps you understand your real budget and makes your offer more competitive once you find the right home. Adnan can connect you with trusted mortgage brokers if you don't already have one.",
+  },
+  {
+    question: 'How much do I need for a down payment?',
+    answer: 'In Canada, minimum down payments depend on the purchase price and typically range from 5% to 20%. Adnan can walk you through the specifics based on your situation, or refer you to a mortgage professional for exact numbers.',
+  },
+  {
+    question: 'How long does the buying process usually take?',
+    answer: 'From your first search to closing, timelines vary based on how quickly you find the right property and financing conditions. Adnan will give you a realistic sense of timing based on your specific search.',
+  },
+  {
+    question: 'What costs should I budget for beyond the purchase price?',
+    answer: 'Land transfer tax, legal fees, home inspection, and moving costs are common additional expenses. Adnan can walk through a full breakdown during your consultation so there are no surprises.',
+  },
+  {
+    question: "I'm relocating from outside the area — can you still help?",
+    answer: 'Yes. Adnan regularly works with buyers relocating to Cambridge and the Waterloo Region and can coordinate virtual tours and remote consultations.',
+  },
+];
 ---
 
-<MainLayout pageClass="buyers">
+<MainLayout
+  pageClass="buyers"
+  title="Home Buying Guide | Adnan Khan Realty, Cambridge Ontario"
+  description="Buying a home in Cambridge or the Waterloo Region? Get step-by-step guidance and hands-on support from Adnan Khan through every stage of the process."
+>
   <PageLoader client:load>
     <BuyersHero client:load />
     <BuyersProcess client:load />
     <BuyersWhy client:load />
+    <FAQSection client:visible items={buyersFAQs} />
   </PageLoader>
 </MainLayout>

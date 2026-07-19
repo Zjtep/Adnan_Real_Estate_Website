@@ -71,13 +71,16 @@ const AreaOverview = ({ area }: AreaOverviewProps) => {
                   <img
                     src={area.secondaryImage}
                     alt={`${area.name} area`}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
                     className="h-full w-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                   />
                 </div>
 
                 <div className="bg-[#f8f8f8] p-6 sm:p-8 border border-gray-200">
                   <h3 className="font-heading text-lg sm:text-xl font-light text-[#0a131e] mb-1">
-                    Good Fit If
+                    Who This Suits
                   </h3>
                   <p className="font-body text-sm text-[#6c757d] leading-relaxed mb-6 sm:mb-8">
                     {area.focus}

@@ -1,30 +1,40 @@
 import React from 'react';
 import { Mail, Phone, MapPin, Facebook, Instagram } from 'lucide-react';
 import { baseUrl } from '../lib/base-url';
+import { areas } from '../data/areas';
 import MortgageCalculator from './MortgageCalculator';
 
 const Footer = () => {
   return (
     <footer className="bg-[#0a131e] text-white py-12 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-8">
           {/* Brand Column */}
-          <div>
+          <div className="lg:col-span-2">
             <h3 className="font-heading text-2xl font-light tracking-wider mb-4">
               ADNAN KHAN
             </h3>
-            <p className="font-body text-sm text-gray-400 leading-relaxed mb-6">
+            <p className="font-body text-sm text-gray-400 leading-relaxed mb-1">
               Cambridge & Ontario's Premier Real Estate Specialist
             </p>
+            <p className="font-body text-xs text-gray-500 leading-relaxed mb-6">
+              Sales Representative, Shaw Realty Group, Brokerage
+            </p>
             <div className="flex gap-3">
-              <a 
-                href="#" 
+              <a
+                href="https://www.facebook.com/adnanmyidealrealtor/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Adnan Khan on Facebook"
                 className="w-10 h-10 border border-gray-600 flex items-center justify-center hover:border-[#b7b7b7] hover:text-[#b7b7b7] transition-colors"
               >
                 <Facebook size={18} />
               </a>
-              <a 
-                href="#" 
+              <a
+                href="https://www.instagram.com/myidealrealtor_/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Adnan Khan on Instagram"
                 className="w-10 h-10 border border-gray-600 flex items-center justify-center hover:border-[#b7b7b7] hover:text-[#b7b7b7] transition-colors"
               >
                 <Instagram size={18} />
@@ -74,13 +84,29 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href={`${baseUrl}/news`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
-                  News
-                </a>
-              </li>
-              <li>
                 <a href={`${baseUrl}/contact`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
                   Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Areas I Serve */}
+          <div>
+            <h4 className="font-heading text-lg font-light tracking-wider mb-4 text-[#b7b7b7]">
+              Areas I Serve
+            </h4>
+            <ul className="space-y-2 list-none !p-0 !m-0" style={{ paddingLeft: '0 !important' }}>
+              {areas.map((area) => (
+                <li key={area.slug}>
+                  <a href={`${baseUrl}/areas/${area.slug}`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                    {area.name}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={`${baseUrl}/areas`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                  View All Areas
                 </a>
               </li>
             </ul>
@@ -131,19 +157,20 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-[#b7b7b7] flex-shrink-0 mt-0.5" />
                 <span className="font-body text-sm text-gray-400">
-                  Cambridge, Ontario
+                  Unit B-201, 215 Queen St W<br />
+                  Cambridge, ON N3C 1G6
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone size={18} className="text-[#b7b7b7] flex-shrink-0 mt-0.5" />
-                <a href="tel:+15551234567" className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
-                  (555) 123-4567
+                <a href="tel:+15195056111" className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                  (519) 505-6111
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail size={18} className="text-[#b7b7b7] flex-shrink-0 mt-0.5" />
-                <a href="mailto:adnan@adnankhanrealty.com" className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
-                  adnan@adnankhanrealty.com
+                <a href="mailto:a.khan@shawrealtygroup.com" className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                  a.khan@shawrealtygroup.com
                 </a>
               </li>
             </ul>
@@ -152,15 +179,18 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 pt-6 mt-8">
+          <p className="font-body text-xs text-gray-500 mb-4">
+            Adnan Khan is a Sales Representative registered with Shaw Realty Group, Brokerage, Unit B-201, 215 Queen St W, Cambridge, ON N3C 1G6. Brokerage independently owned and operated.
+          </p>
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="font-body text-xs text-gray-500">
               © {new Date().getFullYear()} Adnan Khan Realty. All rights reserved.
             </p>
             <div className="flex gap-6">
-              <a href="#" className="font-body text-xs text-gray-500 hover:text-[#b7b7b7] transition-colors">
+              <a href={`${baseUrl}/privacy-policy`} className="font-body text-xs text-gray-500 hover:text-[#b7b7b7] transition-colors">
                 Privacy Policy
               </a>
-              <a href="#" className="font-body text-xs text-gray-500 hover:text-[#b7b7b7] transition-colors">
+              <a href={`${baseUrl}/terms-of-service`} className="font-body text-xs text-gray-500 hover:text-[#b7b7b7] transition-colors">
                 Terms of Service
               </a>
             </div>

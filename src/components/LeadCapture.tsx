@@ -79,7 +79,7 @@ const LeadCapture = () => {
                 </div>
                 <div>
                   <h3 className="font-heading text-base sm:text-lg text-[#1a1a1a] mb-1 !mt-0">Call or Text</h3>
-                  <p className="font-body text-sm sm:text-base text-gray-600">(519) 555-0123</p>
+                  <p className="font-body text-sm sm:text-base text-gray-600">(519) 505-6111</p>
                   <p className="font-body text-xs sm:text-sm text-gray-500 mt-1">Available 7 days a week</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ const LeadCapture = () => {
                 </div>
                 <div>
                   <h3 className="font-heading text-base sm:text-lg text-[#1a1a1a] mb-1 !mt-0">Email</h3>
-                  <p className="font-body text-sm sm:text-base text-gray-600 break-all">adnan@adnankhanrealty.com</p>
+                  <p className="font-body text-sm sm:text-base text-gray-600 break-all">a.khan@shawrealtygroup.com</p>
                   <p className="font-body text-xs sm:text-sm text-gray-500 mt-1">Response within 24 hours</p>
                 </div>
               </div>
@@ -169,7 +169,7 @@ const LeadCapture = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   className="w-full bg-white border-gray-300 focus:border-[#b7b7b7] focus:ring-[#b7b7b7] h-10 sm:h-12 text-sm sm:text-base"
-                  placeholder="(519) 555-0123"
+                  placeholder="(519) 505-6111"
                 />
               </div>
 

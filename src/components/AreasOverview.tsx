@@ -1,101 +1,70 @@
 import React from 'react';
-import { MapPin, MessageCircle, UserCheck } from 'lucide-react';
+import { areas } from '../data/areas';
+import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
+import RegionGroup from './RegionGroup';
 
-const regionGroups = [
-  { region: 'Waterloo Region', cities: 'Cambridge, Waterloo' },
-  { region: 'Greater Toronto Area', cities: 'Toronto, Oakville, Mississauga' },
-  { region: 'Southwestern Ontario', cities: 'London' },
+const regionCityNames: { title: string; cities: string[] }[] = [
+  { title: 'Waterloo Region', cities: ['Cambridge', 'Waterloo', 'Kitchener', 'Guelph'] },
+  { title: 'Greater Toronto Area', cities: ['Toronto', 'Mississauga', 'Oakville', 'Burlington', 'Milton'] },
+  { title: 'Southwestern Ontario', cities: ['London', 'Brantford', 'Woodstock'] },
 ];
 
-const principles = [
-  {
-    icon: MapPin,
-    title: 'Local First',
-    description: "Cambridge and the rest of Waterloo Region are where most of my work happens, and where I know the market best.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Honest About Range",
-    description: "For cities further out, I'll tell you plainly whether it's a good fit for me or better handled by someone closer to it.",
-  },
-  {
-    icon: UserCheck,
-    title: 'One Point of Contact',
-    description: "Wherever the property is, you deal with me directly from the first call through closing — no hand-offs.",
-  },
-];
+const getAreaHref = (cityName: string) => {
+  const area = areas.find((item) => item.name === cityName);
+  return area ? `${baseUrl}/areas/${area.slug}` : undefined;
+};
+
+const regionGroups = regionCityNames.map((group) => ({
+  title: group.title,
+  cities: group.cities.map((name) => ({ name, href: getAreaHref(name) })),
+}));
 
 const AreasOverview = () => {
   const { ref: introRef, isVisible: introVisible } = useScrollAnimation(0.2);
-  const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation(0.1);
 
   return (
-    <>
-      <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div
-            ref={introRef}
-            className={`grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12 items-center animate-on-scroll animate-fade-up ${introVisible ? 'visible' : ''}`}
-          >
-            <div>
-              <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-[#0a131e] mb-3 sm:mb-4">
-                One Agent, A Few Regions
-              </h2>
-              <div className="h-px w-12 sm:w-16 bg-[#b7b7b7] mb-4 sm:mb-6" />
-              <p className="font-body text-sm sm:text-base text-[#6c757d] leading-relaxed mb-4 sm:mb-6">
-                I'm based in Cambridge, and that's where most of my clients are too. But real estate doesn't stop at a city line — buyers relocate for work, sellers move to be closer to family, and investors look wherever the numbers make sense.
-              </p>
-              <p className="font-body text-sm sm:text-base text-[#6c757d] leading-relaxed">
-                Below is where I currently work, grouped by region. If your city isn't listed, get in touch anyway — I may still be able to help, or point you to someone who can.
-              </p>
-            </div>
+    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-white">
+      <div
+        ref={introRef}
+        className={`max-w-7xl mx-auto animate-on-scroll animate-fade-up ${introVisible ? 'visible' : ''}`}
+      >
+        <div className="max-w-3xl mb-10 sm:mb-12 md:mb-16">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-[#0a131e] mb-3 sm:mb-4">
+            Based in Cambridge. Working Across Ontario.
+          </h2>
+          <div className="h-px w-12 sm:w-16 bg-[#b7b7b7] mb-4 sm:mb-6" />
+          <p className="font-body text-sm sm:text-base text-[#6c757d] leading-relaxed mb-8 sm:mb-10">
+            Most of my work is in Waterloo Region and the Greater Toronto Area, but I help buyers and sellers throughout Ontario. The cities below are only some of the markets I cover. If your area isn't listed, reach out and tell me where you are looking.
+          </p>
+          <a href={`${baseUrl}/contact`} className="inline-block mt-2">
+            <button className="rounded-full bg-transparent font-button tracking-wider text-xs sm:text-sm px-8 sm:px-10 py-3.5 sm:py-4 hover:bg-[#0a131e] hover:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a131e] focus-visible:ring-offset-2 transition-colors duration-300" style={{ color: '#0a131e', border: '2px solid #0a131e' }}>
+              TELL ME WHERE YOU'RE LOOKING
+            </button>
+          </a>
+        </div>
 
-            <div className="bg-[#f8f8f8] p-6 sm:p-8 md:p-10 border border-gray-200">
-              {regionGroups.map((group, index) => (
-                <div key={group.region} className={index !== 0 ? 'mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-gray-200' : ''}>
-                  <h3 className="font-heading text-lg sm:text-xl font-light text-[#0a131e] mb-1">
-                    {group.region}
-                  </h3>
-                  <p className="font-body text-sm text-[#6c757d]">{group.cities}</p>
-                </div>
-              ))}
-            </div>
+        <div className="bg-[#f8f8f8] p-6 sm:p-10 md:p-14 border border-gray-200">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 md:gap-12">
+            {regionGroups.map((group) => (
+              <RegionGroup key={group.title} title={group.title} cities={group.cities} />
+            ))}
+          </div>
+          <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gray-200">
+            <p className="font-body text-sm sm:text-base text-[#6c757d]">
+              Looking somewhere else in Ontario?{' '}
+              <a
+                href={`${baseUrl}/contact`}
+                className="text-[#0a131e] underline underline-offset-2 hover:text-[#6c757d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a131e] focus-visible:ring-offset-2 rounded-sm transition-colors duration-200"
+              >
+                Get in touch
+              </a>{' '}
+              and tell me the area.
+            </p>
           </div>
         </div>
-      </section>
-
-      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-[#f8f8f8]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10 sm:mb-12">
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-light text-[#0a131e] mb-3 sm:mb-4 px-4">
-              How I Work Across These Markets
-            </h2>
-            <div className="h-px w-12 sm:w-16 bg-[#b7b7b7] mx-auto" />
-          </div>
-
-          <div
-            ref={gridRef}
-            className={`grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 animate-on-scroll animate-fade-up ${gridVisible ? 'visible' : ''}`}
-          >
-            {principles.map((principle) => {
-              const Icon = principle.icon;
-              return (
-                <div key={principle.title} className="bg-white p-6 sm:p-8 hover:shadow-xl transition-shadow duration-300">
-                  <Icon className="w-9 h-9 sm:w-10 sm:h-10 text-[#b7b7b7] mb-4 sm:mb-5" />
-                  <h3 className="font-heading text-lg sm:text-xl font-light text-[#0a131e] mb-2 sm:mb-3">
-                    {principle.title}
-                  </h3>
-                  <p className="font-body text-sm text-[#6c757d] leading-relaxed">
-                    {principle.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

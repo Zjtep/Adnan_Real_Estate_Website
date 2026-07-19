@@ -3,7 +3,6 @@ import type { Area } from '../data/areas';
 import AreaHero from './AreaHero';
 import AreaOverview from './AreaOverview';
 import NeighbourhoodGrid from './NeighbourhoodGrid';
-import MarketHighlights from './MarketHighlights';
 import BuyerSellerSection from './BuyerSellerSection';
 import LocalLifestyleSection from './LocalLifestyleSection';
 import NearbyAreas from './NearbyAreas';
@@ -20,7 +19,6 @@ const AreaPageTemplate = ({ area, otherAreas }: AreaPageTemplateProps) => {
       <AreaHero area={area} />
       <AreaOverview area={area} />
       <NeighbourhoodGrid area={area} />
-      <MarketHighlights area={area} />
       <BuyerSellerSection area={area} />
       <LocalLifestyleSection area={area} />
       <NearbyAreas otherAreas={otherAreas} />

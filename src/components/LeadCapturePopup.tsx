@@ -100,12 +100,16 @@ const LeadCapturePopup: React.FC<LeadCapturePopupProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-[500px] p-0 gap-0 overflow-hidden">
+      <DialogContent
+        className="sm:max-w-[500px] p-0 gap-0 max-h-[90vh] overflow-y-auto"
+        showCloseButton={false}
+      >
         {/* Header with gradient background */}
         <div className="bg-gradient-to-br from-[#0a131e] to-[#1a2330] p-8 text-white relative overflow-hidden">
           <button
             onClick={handleClose}
-            className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors"
+            className="absolute top-4 right-4 z-10 text-white/70 hover:text-white transition-colors"
+            aria-label="Close"
           >
             <X size={24} />
           </button>
@@ -174,7 +178,7 @@ const LeadCapturePopup: React.FC<LeadCapturePopupProps> = ({
               value={phone}
               onChange={handlePhoneChange}
               className="font-body"
-              placeholder="(555) 123-4567"
+              placeholder="(519) 505-6111"
               required
             />
           </div>

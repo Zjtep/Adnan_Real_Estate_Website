@@ -32,6 +32,9 @@ const AreasPreview = () => {
               <img
                 src={area.heroImage}
                 alt={area.name}
+                width={1920}
+                height={1080}
+                loading="lazy"
                 className="h-full w-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
               />
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition-colors duration-300" />

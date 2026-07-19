@@ -1,10 +1,35 @@
 ---
 import MainLayout from '../layouts/main.astro';
 import PropertySearch from '../components/PropertySearch';
+import AreasGrid from '../components/AreasGrid';
 import PageLoader from '../components/PageLoader';
+import FAQSection from '../components/FAQSection';
+
+const searchFAQs = [
+  {
+    question: 'What does "Live MLS Listings" mean?',
+    answer: 'It means the search results come directly from the MLS feed through Realtor.ca, rather than from a list maintained manually on this site. What you see reflects current status and pricing.',
+  },
+  {
+    question: 'How do I narrow down results to what I actually want?',
+    answer: "Use the filters for price, beds, baths, and location before running your search. If you'd rather skip the back-and-forth, send Adnan your must-haves directly and he'll compile a shortlist for you.",
+  },
+  {
+    question: 'Can Adnan set up ongoing alerts for new listings?',
+    answer: "Yes. Tell Adnan your search criteria and he can flag new listings that match as soon as they hit the market, often before they're widely seen.",
+  },
+  {
+    question: 'Does this tool include listings from outside Cambridge?',
+    answer: 'Yes. The MLS search covers Cambridge, Waterloo Region, and the broader southwestern Ontario and GTA markets Adnan serves.',
+  },
+];
 ---
 
-<MainLayout pageClass="search">
+<MainLayout
+  pageClass="search"
+  title="Search Properties | Adnan Khan Realty, Cambridge Ontario"
+  description="Search homes for sale in Cambridge, Waterloo, and surrounding Ontario communities. Filter by price, beds, baths, and more to find your next property."
+>
   <PageLoader client:load>
     <!-- Hero Section - Compact on mobile -->
     <section class="relative h-[50vh] md:h-[70vh] w-full overflow-hidden">
@@ -12,6 +37,8 @@ import PageLoader from '../components/PageLoader';
         <img
           src="https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?q=80&w=3870&auto=format&fit=crop"
           alt="Property Search"
+          width="1920"
+          height="1080"
           class="h-full w-full object-cover"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/50 to-[#0a131e]/80" />
@@ -26,12 +53,14 @@ import PageLoader from '../components/PageLoader';
         </h1>
         <div class="h-px w-16 sm:w-24 bg-[#b7b7b7] mb-4 sm:mb-8" />
         <p class="font-body text-sm sm:text-base md:text-lg lg:text-xl font-light max-w-3xl text-white/90 mb-4 sm:mb-10 px-4">
-          Search through thousands of properties in Cambridge and surrounding areas
+          Search current MLS listings in Cambridge and surrounding areas
         </p>
       </div>
     </section>
 
     <!-- Search Section -->
     <PropertySearch client:load />
+    <AreasGrid client:load />
+    <FAQSection client:visible items={searchFAQs} />
   </PageLoader>
 </MainLayout>

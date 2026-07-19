@@ -13,6 +13,8 @@ const AreaHero = ({ area }: AreaHeroProps) => {
         <img
           src={area.heroImage}
           alt={`${area.name}, Ontario`}
+          width={1920}
+          height={1080}
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/45 to-[#0a131e]/85" />

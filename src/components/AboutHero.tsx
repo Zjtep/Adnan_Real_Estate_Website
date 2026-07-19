@@ -7,6 +7,8 @@ const AboutHero = () => {
         <img
           src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=3953&auto=format&fit=crop"
           alt="About Adnan Khan Realty"
+          width={1920}
+          height={1080}
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/50 to-[#0a131e]/80" />

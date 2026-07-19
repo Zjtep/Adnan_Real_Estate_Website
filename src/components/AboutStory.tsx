@@ -42,6 +42,10 @@ const AboutStory = () => {
               <p className="!text-[#0e1721]">
                 My approach is straightforward: listen carefully, communicate clearly, and work tirelessly to achieve the best possible outcome for my clients. Whether you're a first-time buyer or a seasoned investor, I'm here to guide you every step of the way.
               </p>
+
+              <p className="text-sm text-gray-500">
+                Sales Representative, Shaw Realty Group, Brokerage — Unit B-201, 215 Queen St W, Cambridge, ON N3C 1G6.
+              </p>
             </div>
           </div>
 
@@ -54,6 +58,9 @@ const AboutStory = () => {
               <img
                 src="https://lh3.googleusercontent.com/p/AF1QipPDCk5nSgBf6MhYmO5MRLkFZ5wnoqTo7_Y2ka_T=s1600-w1600"
                 alt="Adnan Khan - Real Estate Specialist"
+                width={1600}
+                height={1600}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />

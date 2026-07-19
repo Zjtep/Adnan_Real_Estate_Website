@@ -96,6 +96,9 @@ const BuyersWhy = () => {
               <img
                 src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=2084&auto=format&fit=crop"
                 alt="First Time Buyers"
+                width={1200}
+                height={800}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
             </div>

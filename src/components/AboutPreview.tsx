@@ -42,7 +42,7 @@ const AboutPreview = () => {
             {/* Condensed text on mobile, full on desktop */}
             <div className="hidden md:block">
               <p className="font-body text-sm sm:text-base text-[#6c757d] leading-relaxed mb-4 sm:mb-6">
-                With over a decade of experience in real estate, Adnan Khan has established himself as Cambridge and Ontario's trusted real estate specialist. His dedication to excellence and deep understanding of the local market have helped countless clients achieve their real estate goals.
+                With 5+ years of experience in real estate, Adnan Khan has established himself as Cambridge and Ontario's trusted real estate specialist. His dedication to excellence and deep understanding of the local market have helped countless clients achieve their real estate goals.
               </p>
 
               <p className="font-body text-sm sm:text-base text-[#6c757d] leading-relaxed mb-6 sm:mb-8">
@@ -53,7 +53,7 @@ const AboutPreview = () => {
             {/* Mobile condensed version */}
             <div className="md:hidden">
               <p className="font-body text-sm text-[#6c757d] leading-relaxed mb-4">
-                With over a decade of experience, Adnan Khan is Cambridge's trusted real estate specialist, combining market expertise with personalized service to help clients achieve their goals.
+                With 5+ years of experience, Adnan Khan is Cambridge's trusted real estate specialist, combining market expertise with personalized service to help clients achieve their goals.
               </p>
             </div>
 

@@ -44,6 +44,9 @@ const BuySellInvest = () => {
               <img
                 src={panel.image}
                 alt={panel.title}
+                width={1600}
+                height={900}
+                loading="lazy"
                 className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>

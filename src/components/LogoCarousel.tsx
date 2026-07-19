@@ -63,6 +63,8 @@ const LogoCarousel = () => {
                 <img
                   src={logo.image}
                   alt={logo.name}
+                  width={160}
+                  height={64}
                   className="h-8 sm:h-10 md:h-12 lg:h-16 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100"
                   loading="lazy"
                 />

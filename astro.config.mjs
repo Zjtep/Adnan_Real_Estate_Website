@@ -47,7 +47,7 @@ function injectDevScript(options = {}) {
 // https://astro.build/config
 export default defineConfig({
   base: '',
-  site: 'https://adnankhanrealty.com',
+  site: 'https://www.soldbyadnan.com',
   output: 'server',
   devToolbar: {
     enabled: false,
@@ -70,7 +70,7 @@ export default defineConfig({
         'oakville',
         'london',
         'mississauga',
-      ].map((slug) => `https://adnankhanrealty.com/areas/${slug}`),
+      ].map((slug) => `https://www.soldbyadnan.com/areas/${slug}`),
     }),
     injectDevScript({scriptPath: '/generated/dev-only.js'}),
   ],

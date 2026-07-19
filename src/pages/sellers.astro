@@ -4,12 +4,41 @@ import SellersHero from '../components/SellersHero';
 import SellersValuation from '../components/SellersValuation';
 import SellersProcess from '../components/SellersProcess';
 import PageLoader from '../components/PageLoader';
+import FAQSection from '../components/FAQSection';
+
+const sellersFAQs = [
+  {
+    question: 'How long does it typically take to sell a home?',
+    answer: 'Timelines vary by neighborhood, price point, and market conditions. Adnan will walk you through recent comparable activity in your specific area so you have a realistic expectation before listing.',
+  },
+  {
+    question: 'Do I need to make repairs or renovate before listing?',
+    answer: "Not necessarily. Adnan will assess your home and recommend only the improvements likely to affect your sale price or buyer interest, so you're not spending money without a clear return.",
+  },
+  {
+    question: "How is my home's list price determined?",
+    answer: "Pricing is based on a comparative market analysis of recently sold and active comparable properties in your area, combined with your home's specific condition and features.",
+  },
+  {
+    question: 'What does your marketing plan actually include?',
+    answer: 'Professional photography, MLS and Realtor.ca exposure, targeted outreach, and coordinated showings, tailored to your property and timeline. Adnan can walk you through the specifics for your home during a consultation.',
+  },
+  {
+    question: "What's the first step to get started?",
+    answer: 'Request a home evaluation through the contact form, or reach out directly. Adnan will schedule a walkthrough and discuss your goals before recommending next steps.',
+  },
+];
 ---
 
-<MainLayout pageClass="sellers">
+<MainLayout
+  pageClass="sellers"
+  title="Selling Your Home | Adnan Khan Realty, Cambridge Ontario"
+  description="Thinking of selling in Cambridge or the Waterloo Region? Get a home valuation, marketing strategy, and expert guidance from Adnan Khan to sell for top dollar."
+>
   <PageLoader client:load>
     <SellersHero client:load />
     <SellersProcess client:load />
     <SellersValuation client:load />
+    <FAQSection client:visible items={sellersFAQs} />
   </PageLoader>
 </MainLayout>

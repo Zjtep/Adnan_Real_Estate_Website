@@ -7,6 +7,7 @@ import Footer from '../components/Footer';
 import LeadCapturePopup from '../components/LeadCapturePopup';
 import { Toaster } from '../components/ui/sonner';
 import { areas } from '../data/areas';
+import { testimonials } from '../data/testimonials';
 
 const {
   pageClass = '',
@@ -17,24 +18,127 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// NOTE: phone number is a placeholder — replace with the real business line.
+const sameAs = [
+  'https://share.google/esdjTEKkBSewLOt9S',
+  'https://www.facebook.com/adnanmyidealrealtor/',
+  'https://www.instagram.com/myidealrealtor_/',
+  'https://www.realtor.ca/agent/2063458/adnan-khan-215-queen-st-w-unit-201b-cambridge-ontario-n3c1g6',
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://www.soldbyadnan.com/#person',
+  name: 'Adnan Khan',
+  jobTitle: 'Sales Representative',
+  image,
+  telephone: '+1-519-505-6111',
+  email: 'a.khan@shawrealtygroup.com',
+  url: 'https://www.soldbyadnan.com/about',
+  sameAs,
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Shaw Realty Group, Brokerage',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Unit B-201, 215 Queen St W',
+      addressLocality: 'Cambridge',
+      addressRegion: 'ON',
+      postalCode: 'N3C 1G6',
+      addressCountry: 'CA',
+    },
+  },
+};
+
+const reviewSchema = testimonials.map((testimonial) => ({
+  '@type': 'Review',
+  author: { '@type': 'Person', name: testimonial.name },
+  reviewBody: testimonial.text,
+  reviewRating: {
+    '@type': 'Rating',
+    ratingValue: testimonial.rating,
+    bestRating: 5,
+  },
+}));
+
+const aggregateRatingSchema = {
+  '@type': 'AggregateRating',
+  ratingValue: (
+    testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length
+  ).toFixed(1),
+  reviewCount: testimonials.length,
+  bestRating: 5,
+};
+
 const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateAgent',
+  '@id': 'https://www.soldbyadnan.com/#agent',
   name: 'Adnan Khan Realty',
   image,
-  url: 'https://adnankhanrealty.com',
-  telephone: '+1-555-123-4567',
-  email: 'adnan@adnankhanrealty.com',
+  url: 'https://www.soldbyadnan.com',
+  telephone: '+1-519-505-6111',
+  email: 'a.khan@shawrealtygroup.com',
+  sameAs,
+  employee: { '@id': 'https://www.soldbyadnan.com/#person' },
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Unit B-201, 215 Queen St W',
     addressLocality: 'Cambridge',
     addressRegion: 'ON',
+    postalCode: 'N3C 1G6',
     addressCountry: 'CA',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 43.3616,
+    longitude: -80.3144,
   },
   areaServed: areas.map((area) => area.name),
   priceRange: '$$',
+  aggregateRating: aggregateRatingSchema,
+  review: reviewSchema,
 };
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://www.soldbyadnan.com/#website',
+  name: 'Adnan Khan Realty',
+  url: 'https://www.soldbyadnan.com',
+  publisher: { '@id': 'https://www.soldbyadnan.com/#agent' },
+};
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalURL}#webpage`,
+  url: canonicalURL.toString(),
+  name: title,
+  description,
+  isPartOf: { '@id': 'https://www.soldbyadnan.com/#website' },
+  about: { '@id': 'https://www.soldbyadnan.com/#agent' },
+};
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const breadcrumbSchema = pathSegments.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Home', url: new URL('/', Astro.site).toString() },
+    ...pathSegments.map((segment, index) => ({
+      name: segment.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+      url: new URL(`/${pathSegments.slice(0, index + 1).join('/')}/`, Astro.site).toString(),
+    })),
+  ].map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: item.url,
+  })),
+} : null;
+
+const structuredData = [businessSchema, personSchema, websiteSchema, webPageSchema, breadcrumbSchema].filter(Boolean);
 ---
 
 <html lang="en" class={pageClass}>
@@ -61,7 +165,7 @@ const businessSchema = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
 
-<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} is:inline />
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
 
 <!-- Preload critical fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,7 +200,7 @@ overflow-x: hidden;
 <Navigation client:load />
 <slot />
 <Footer client:load />
-<LeadCapturePopup client:only="react" delaySeconds={5} />
+<LeadCapturePopup client:only="react" delaySeconds={30} />
 <Toaster client:only="react" />
 </body>
 </html>

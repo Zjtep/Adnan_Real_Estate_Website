@@ -47,7 +47,6 @@ const Navigation = () => {
     { name: 'Buying a Home', href: `${baseUrl}/buyers` },
     { name: 'Selling Your Home', href: `${baseUrl}/sellers` },
     { name: 'Areas I Serve', href: `${baseUrl}/areas` },
-    { name: 'News', href: `${baseUrl}/news` },
     { name: 'Contact', href: `${baseUrl}/contact` }
   ];
 
@@ -86,7 +85,7 @@ const Navigation = () => {
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Phone Icon - First */}
             <a
-              href="tel:+15191234567"
+              href="tel:+15195056111"
               className={`p-1.5 sm:p-2 rounded-full transition-all ${textColor} ${iconHoverBg}`}
               title="Call"
             >
@@ -95,7 +94,7 @@ const Navigation = () => {
 
             {/* Email Icon - Second (closed envelope) */}
             <a
-              href="mailto:adnan@adnankhanrealty.com"
+              href="mailto:a.khan@shawrealtygroup.com"
               className={`p-1.5 sm:p-2 rounded-full transition-all ${textColor} ${iconHoverBg}`}
               title="Email"
             >
@@ -186,26 +185,26 @@ const Navigation = () => {
             <div className="space-y-4">
               {/* Phone */}
               <a
-                href="tel:+15191234567"
+                href="tel:+15195056111"
                 className="flex items-center gap-3 text-white/70 hover:text-white transition-colors group"
               >
                 <div className="p-2 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
                   <Phone size={16} className="text-white" />
                 </div>
-                <span className="font-body text-xs sm:text-sm whitespace-nowrap">(519) 123-4567</span>
+                <span className="font-body text-xs sm:text-sm whitespace-nowrap">(519) 505-6111</span>
               </a>
 
               {/* Email and Follow Us on the same row */}
               <div className="flex items-center justify-between gap-4">
                 {/* Email on left */}
                 <a
-                  href="mailto:adnan@adnankhanrealty.com"
+                  href="mailto:a.khan@shawrealtygroup.com"
                   className="flex items-center gap-3 text-white/70 hover:text-white transition-colors group flex-1 min-w-0"
                 >
                   <div className="p-2 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
                     <Mail size={16} className="text-white" />
                   </div>
-                  <span className="font-body text-xs sm:text-sm truncate">adnan@adnankhanrealty.com</span>
+                  <span className="font-body text-xs sm:text-sm truncate">a.khan@shawrealtygroup.com</span>
                 </a>
 
                 {/* Follow Us on right */}

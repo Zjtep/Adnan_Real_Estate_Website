@@ -29,6 +29,9 @@ const NearbyAreas = ({ otherAreas }: NearbyAreasProps) => {
               <img
                 src={other.heroImage}
                 alt={other.name}
+                width={800}
+                height={600}
+                loading="lazy"
                 className="h-full w-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
               />
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/25 transition-colors duration-300" />

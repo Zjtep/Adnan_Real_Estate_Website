@@ -1,8 +1,35 @@
 ---
 import MainLayout from '../layouts/main.astro';
 import ContactForm from '../components/ContactForm';
+import ContactMap from '../components/ContactMap';
+import FAQSection from '../components/FAQSection';
+
+const contactFAQs = [
+  {
+    question: 'How quickly will I hear back?',
+    answer: 'Adnan aims to respond to all inquiries within 24 hours, and often much sooner during business hours.',
+  },
+  {
+    question: 'Can we meet virtually instead of in person?',
+    answer: "Yes. Phone and video consultations are available for buyers and sellers who prefer not to meet in person, especially useful if you're relocating from outside the area.",
+  },
+  {
+    question: 'What information should I include when I reach out?',
+    answer: "A general sense of your timeline, budget, and what you're looking to buy or sell helps Adnan prepare for your first conversation, but it's not required — you're welcome to just say hello and figure out the details together.",
+  },
+  {
+    question: 'Do you only work with clients in Cambridge?',
+    answer: 'No. While Cambridge is home base, Adnan also serves Waterloo Region, Toronto, Oakville, London, and Mississauga.',
+  },
+];
 ---
 
-<MainLayout pageClass="contact">
+<MainLayout
+  pageClass="contact"
+  title="Contact Adnan Khan | Cambridge Real Estate Agent"
+  description="Get in touch with Adnan Khan for expert real estate guidance in Cambridge, Ontario and surrounding areas. Call, email, or send a message to start the conversation."
+>
   <ContactForm client:load />
+  <ContactMap />
+  <FAQSection client:visible items={contactFAQs} />
 </MainLayout>

@@ -7,6 +7,8 @@ const BuyersHero = () => {
         <img
           src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=3870&auto=format&fit=crop"
           alt="Buying a Home"
+          width={1920}
+          height={1080}
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/50 to-[#0a131e]/80" />

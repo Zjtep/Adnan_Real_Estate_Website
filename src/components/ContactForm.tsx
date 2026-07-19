@@ -94,7 +94,7 @@ const ContactForm = () => {
                 <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#b7b7b7]" />
                 <div>
                   <h3 className="font-heading text-base sm:text-lg text-[#0a131e] mb-1">Phone</h3>
-                  <p className="font-body text-sm sm:text-base text-gray-600">(519) 555-0123</p>
+                  <p className="font-body text-sm sm:text-base text-gray-600">(519) 505-6111</p>
                 </div>
               </div>
 
@@ -102,7 +102,7 @@ const ContactForm = () => {
                 <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#b7b7b7]" />
                 <div>
                   <h3 className="font-heading text-base sm:text-lg text-[#0a131e] mb-1">Email</h3>
-                  <p className="font-body text-sm sm:text-base text-gray-600 break-all">adnan@adnankhanrealty.com</p>
+                  <p className="font-body text-sm sm:text-base text-gray-600 break-all">a.khan@shawrealtygroup.com</p>
                 </div>
               </div>
 
@@ -110,10 +110,18 @@ const ContactForm = () => {
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#b7b7b7]" />
                 <div>
                   <h3 className="font-heading text-base sm:text-lg text-[#0a131e] mb-1">Office</h3>
-                  <p className="font-body text-sm sm:text-base text-gray-600">Cambridge, Ontario</p>
+                  <p className="font-body text-sm sm:text-base text-gray-600">
+                    Shaw Realty Group, Brokerage<br />
+                    Unit B-201, 215 Queen St W<br />
+                    Cambridge, ON N3C 1G6
+                  </p>
                 </div>
               </div>
             </div>
+
+            <p className="font-body text-xs text-gray-500 leading-relaxed">
+              Adnan Khan is a Sales Representative registered with Shaw Realty Group, Brokerage.
+            </p>
           </div>
 
           {/* Right Column - Contact Form */}
@@ -165,7 +173,7 @@ const ContactForm = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   className="w-full bg-white border-gray-300 focus:border-[#b7b7b7] focus:ring-[#b7b7b7] text-sm sm:text-base"
-                  placeholder="(519) 555-0123"
+                  placeholder="(519) 505-6111"
                 />
               </div>
 
