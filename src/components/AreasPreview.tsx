@@ -2,6 +2,9 @@ import React from 'react';
 import { areas } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
+import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+
+const TILE_WIDTHS = [200, 300, 400, 600];
 
 const AreasPreview = () => {
   const { ref, isVisible } = useScrollAnimation(0.1);
@@ -30,7 +33,9 @@ const AreasPreview = () => {
               className="group relative block h-32 sm:h-40 overflow-hidden"
             >
               <img
-                src={area.heroImage}
+                src={unsplashSrc(area.heroImage, 400)}
+                srcSet={unsplashSrcSet(area.heroImage, TILE_WIDTHS)}
+                sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
                 alt={area.name}
                 width={1920}
                 height={1080}

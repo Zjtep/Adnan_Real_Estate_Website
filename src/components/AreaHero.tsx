@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Area } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
+import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
 
 interface AreaHeroProps {
   area: Area;
@@ -11,11 +12,16 @@ const AreaHero = ({ area }: AreaHeroProps) => {
     <section className="relative h-[60vh] md:h-[80vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={area.heroImage}
+          src={unsplashSrc(area.heroImage)}
+          srcSet={unsplashSrcSet(area.heroImage)}
+          sizes="100vw"
           alt={`${area.name}, Ontario`}
           width={1920}
           height={1080}
           className="h-full w-full object-cover"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/45 to-[#0a131e]/85" />
       </div>

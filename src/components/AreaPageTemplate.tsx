@@ -7,6 +7,7 @@ import BuyerSellerSection from './BuyerSellerSection';
 import LocalLifestyleSection from './LocalLifestyleSection';
 import NearbyAreas from './NearbyAreas';
 import AreaCTA from './AreaCTA';
+import VideoSection from './VideoSection';
 
 interface AreaPageTemplateProps {
   area: Area;
@@ -19,6 +20,15 @@ const AreaPageTemplate = ({ area, otherAreas }: AreaPageTemplateProps) => {
       <AreaHero area={area} />
       <AreaOverview area={area} />
       <NeighbourhoodGrid area={area} />
+      {area.videoTour && (
+        <VideoSection
+          videoId={area.videoTour.videoId}
+          videoTitle={area.videoTour.videoTitle}
+          heading={area.videoTour.heading}
+          intro={area.videoTour.intro}
+          background="white"
+        />
+      )}
       <BuyerSellerSection area={area} />
       <LocalLifestyleSection area={area} />
       <NearbyAreas otherAreas={otherAreas} />

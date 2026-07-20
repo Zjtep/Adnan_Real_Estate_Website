@@ -3,6 +3,8 @@ import { Button } from './ui/button';
 import { baseUrl } from '../lib/base-url';
 import { Shield, TrendingUp, Users, Award } from 'lucide-react';
 
+const FIRST_TIME_BUYER_IMAGE = '/images/myidealrealtor__1749596416_3652201906556217702_8288248211.jpg';
+
 const benefits = [
   {
     icon: Shield,
@@ -94,7 +96,7 @@ const BuyersWhy = () => {
 
             <div className="relative h-[300px] sm:h-[400px] lg:h-[500px] overflow-hidden order-first lg:order-last">
               <img
-                src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=2084&auto=format&fit=crop"
+                src={FIRST_TIME_BUYER_IMAGE}
                 alt="First Time Buyers"
                 width={1200}
                 height={800}

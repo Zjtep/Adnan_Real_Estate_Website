@@ -3,6 +3,8 @@ import { Button } from './ui/button';
 import { baseUrl } from '../lib/base-url';
 import { Calculator, TrendingUp, MapPin } from 'lucide-react';
 
+const SELLERS_VALUATION_IMAGE = '/images/myidealrealtor__1749596416_3652201906413513457_8288248211.jpg';
+
 const SellersValuation = () => {
   const [isHovering, setIsHovering] = useState(false);
 
@@ -13,7 +15,7 @@ const SellersValuation = () => {
           {/* Image - Hidden on mobile */}
           <div className="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden order-2 lg:order-1 hidden lg:block">
             <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop"
+              src={SELLERS_VALUATION_IMAGE}
               alt="Home Valuation"
               width={1200}
               height={800}

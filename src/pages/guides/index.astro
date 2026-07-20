@@ -1,0 +1,38 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import GuideHero from '../../components/GuideHero';
+import GuideGrid from '../../components/GuideGrid';
+import ContactCTA from '../../components/ContactCTA';
+import PageLoader from '../../components/PageLoader';
+import { guides } from '../../data/guides';
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const guidesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${canonicalURL}#guides`,
+  name: 'Adnan Khan Realty Guides',
+  url: canonicalURL.toString(),
+  publisher: { '@id': 'https://www.soldbyadnan.com/#agent' },
+  hasPart: guides.map((guide) => ({
+    '@type': 'Article',
+    headline: guide.title,
+    url: new URL(`/guides/${guide.slug}`, Astro.site).toString(),
+    datePublished: guide.publishDate,
+  })),
+};
+---
+
+<MainLayout
+  pageClass="guides"
+  title="Buying & Selling Guides | Cambridge & Waterloo Region | Adnan Khan"
+  description="Step-by-step guides to buying and selling a home in Cambridge, Waterloo Region, and Southwestern Ontario, written by Adnan Khan."
+  additionalSchema={[guidesSchema]}
+>
+  <PageLoader client:load>
+    <GuideHero client:load />
+    <GuideGrid client:load />
+    <ContactCTA client:load />
+  </PageLoader>
+</MainLayout>

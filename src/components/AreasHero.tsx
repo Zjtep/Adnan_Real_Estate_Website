@@ -1,16 +1,24 @@
 import React from 'react';
 import { baseUrl } from '../lib/base-url';
+import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+
+const AREAS_HERO_IMAGE = 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&fit=crop';
 
 const AreasHero = () => {
   return (
     <section className="relative h-[50vh] md:h-[70vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=3870&auto=format&fit=crop"
+          src={unsplashSrc(AREAS_HERO_IMAGE)}
+          srcSet={unsplashSrcSet(AREAS_HERO_IMAGE)}
+          sizes="100vw"
           alt="Ontario neighbourhoods Adnan Khan serves"
           width={1920}
           height={1080}
           className="h-full w-full object-cover"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/50 to-[#0a131e]/80" />
       </div>

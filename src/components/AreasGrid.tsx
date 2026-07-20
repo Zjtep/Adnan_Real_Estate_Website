@@ -2,6 +2,9 @@ import React from 'react';
 import { areas } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
+import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+
+const CARD_WIDTHS = [400, 600, 900, 1200];
 
 interface AreasGridProps {
   showAskAboutAreaPrompt?: boolean;
@@ -35,7 +38,9 @@ const AreasGrid = ({ showAskAboutAreaPrompt = false }: AreasGridProps) => {
             >
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <img
-                  src={area.heroImage}
+                  src={unsplashSrc(area.heroImage, 600)}
+                  srcSet={unsplashSrcSet(area.heroImage, CARD_WIDTHS)}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   alt={area.name}
                   width={800}
                   height={600}

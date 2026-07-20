@@ -1,0 +1,43 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import BlogPostTemplate from '../../components/BlogPostTemplate';
+import PageLoader from '../../components/PageLoader';
+import { getPostBySlug, getOtherPosts } from '../../data/blog';
+
+const { slug } = Astro.params;
+const post = getPostBySlug(slug ?? '');
+
+if (!post) {
+  return new Response(null, { status: 404 });
+}
+
+const otherPosts = getOtherPosts(post.slug);
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${canonicalURL}#article`,
+  headline: post.title,
+  description: post.metaDescription,
+  image: post.heroImage,
+  datePublished: post.publishDate,
+  dateModified: post.updatedDate,
+  author: { '@id': 'https://www.soldbyadnan.com/#person' },
+  publisher: { '@id': 'https://www.soldbyadnan.com/#agent' },
+  mainEntityOfPage: canonicalURL.toString(),
+};
+---
+
+<MainLayout
+  pageClass="blog-post"
+  title={post.metaTitle}
+  description={post.metaDescription}
+  image={post.heroImage}
+  additionalSchema={[articleSchema]}
+>
+  <PageLoader client:load>
+    <BlogPostTemplate post={post} otherPosts={otherPosts} client:load />
+  </PageLoader>
+</MainLayout>

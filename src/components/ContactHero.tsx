@@ -1,15 +1,20 @@
 import React from 'react';
 
+const CONTACT_HERO_IMAGE = '/images/myidealrealtor__1749596416_3652201906413712514_8288248211.jpg';
+
 const ContactHero = () => {
   return (
     <section className="relative h-[50vh] md:h-[70vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=3874&auto=format&fit=crop"
+          src={CONTACT_HERO_IMAGE}
           alt="Contact Us"
           width={1920}
           height={1080}
           className="h-full w-full object-cover"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a131e]/70 via-[#0a131e]/50 to-[#0a131e]/80" />
       </div>

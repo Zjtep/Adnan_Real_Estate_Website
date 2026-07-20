@@ -12,12 +12,33 @@ if (!area) {
 }
 
 const otherAreas = areas.filter((a) => a.slug !== area.slug);
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonicalURL}#service`,
+  name: `Real Estate Services in ${area.name}, Ontario`,
+  serviceType: 'Real Estate Agent Services',
+  description: area.metaDescription,
+  provider: { '@id': 'https://www.soldbyadnan.com/#agent' },
+  areaServed: {
+    '@type': 'Place',
+    name: area.name,
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: area.region,
+    },
+  },
+};
 ---
 
 <MainLayout
   pageClass="area-detail"
   title={`${area.name} Real Estate Agent | Adnan Khan`}
-  description={`Buying or selling in ${area.name}, Ontario? See how Adnan Khan works in the ${area.region} and get in touch directly.`}
+  description={area.metaDescription}
+  additionalSchema={[serviceSchema]}
 >
   <PageLoader client:load>
     <AreaPageTemplate area={area} otherAreas={otherAreas} client:load />

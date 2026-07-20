@@ -3,6 +3,9 @@ import { MapPin, Compass, UserCheck } from 'lucide-react';
 import type { Area } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
+import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+
+const SIDEBAR_IMAGE_WIDTHS = [400, 600, 900, 1200];
 
 interface AreaOverviewProps {
   area: Area;
@@ -69,7 +72,9 @@ const AreaOverview = ({ area }: AreaOverviewProps) => {
               <div className="lg:sticky lg:top-28 space-y-5 sm:space-y-6">
                 <div className="relative h-48 sm:h-56 overflow-hidden">
                   <img
-                    src={area.secondaryImage}
+                    src={unsplashSrc(area.secondaryImage, 600)}
+                    srcSet={unsplashSrcSet(area.secondaryImage, SIDEBAR_IMAGE_WIDTHS)}
+                    sizes="(min-width: 1024px) 33vw, 100vw"
                     alt={`${area.name} area`}
                     width={1200}
                     height={800}
@@ -86,20 +91,12 @@ const AreaOverview = ({ area }: AreaOverviewProps) => {
                     {area.focus}
                   </p>
 
-                  <a href={`${baseUrl}/contact`} className="block mb-3">
+                  <a href={`${baseUrl}/contact`} className="block">
                     <button
                       className="w-full rounded-full bg-[#0a131e] font-button tracking-wider text-xs sm:text-sm px-6 py-3.5 sm:py-4 hover:bg-[#1a2330] transition-colors duration-300"
                       style={{ color: '#ffffff' }}
                     >
                       ASK ABOUT {area.name.toUpperCase()}
-                    </button>
-                  </a>
-                  <a href={`${baseUrl}/search`} className="block">
-                    <button
-                      className="w-full rounded-full bg-transparent font-button tracking-wider text-xs sm:text-sm px-6 py-3.5 sm:py-4 hover:bg-[#0a131e] hover:!text-white transition-colors duration-300"
-                      style={{ color: '#0a131e', border: '2px solid #0a131e' }}
-                    >
-                      SEARCH HOMES
                     </button>
                   </a>
                 </div>

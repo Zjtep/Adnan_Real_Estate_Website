@@ -43,8 +43,7 @@ const LeadCapture = () => {
       {/* Background Image with Grayscale and Grey Overlay */}
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1920&q=80"
-          srcSet="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1080&q=75 768w, https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1920&q=80 1920w"
+          src="/images/myidealrealtor__1749596416_3652201906422015281_8288248211.jpg"
           alt="Contact Background"
           className="h-full w-full object-cover grayscale"
         />

@@ -56,10 +56,10 @@ const AboutStory = () => {
           >
             <div className="relative h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden">
               <img
-                src="https://lh3.googleusercontent.com/p/AF1QipPDCk5nSgBf6MhYmO5MRLkFZ5wnoqTo7_Y2ka_T=s1600-w1600"
+                src="/adnan_imasge.jpg"
                 alt="Adnan Khan - Real Estate Specialist"
-                width={1600}
-                height={1600}
+                width={606}
+                height={698}
                 loading="lazy"
                 className="h-full w-full object-cover"
               />

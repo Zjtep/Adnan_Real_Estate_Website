@@ -2,6 +2,9 @@ import React from 'react';
 import type { Area } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
+import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+
+const TILE_WIDTHS = [200, 300, 400, 600];
 
 interface NearbyAreasProps {
   otherAreas: Area[];
@@ -27,7 +30,9 @@ const NearbyAreas = ({ otherAreas }: NearbyAreasProps) => {
               className="group relative block h-20 sm:h-24 overflow-hidden"
             >
               <img
-                src={other.heroImage}
+                src={unsplashSrc(other.heroImage, 300)}
+                srcSet={unsplashSrcSet(other.heroImage, TILE_WIDTHS)}
+                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
                 alt={other.name}
                 width={800}
                 height={600}

@@ -5,7 +5,7 @@ import { useScrollAnimation } from '../hooks/use-scroll-animation';
 const panels = [
   {
     id: 'buy',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop',
+    image: '/images/myidealrealtor__1749596416_3652201906698930439_8288248211.jpg',
     title: 'Buy',
     description: 'Click below to explore our expert tips and personalized buying services.',
     cta: 'Find Your Dream Home!',
@@ -13,7 +13,7 @@ const panels = [
   },
   {
     id: 'sell',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop',
+    image: '/images/myidealrealtor__1749596416_3652201906421897867_8288248211.jpg',
     title: 'Sell',
     description: "Maximize your home's value with our proven strategies. Learn more about how we can help you sell quickly and profitably.",
     cta: 'Free Home Evaluation!',
@@ -21,7 +21,7 @@ const panels = [
   },
   {
     id: 'invest',
-    image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1600&auto=format&fit=crop',
+    image: '/images/myidealrealtor__1749596416_3652201906421933613_8288248211.jpg',
     title: 'Invest',
     description: 'Discover the secrets to smart real estate investing. Click here to unlock opportunities and grow your portfolio.',
     cta: 'Build Your Net Worth Today!',

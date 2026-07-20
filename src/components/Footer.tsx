@@ -59,16 +59,6 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href={`${baseUrl}/search`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
-                  Search Homes
-                </a>
-              </li>
-              <li>
-                <a href={`${baseUrl}/listings`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
-                  Featured Listings
-                </a>
-              </li>
-              <li>
                 <a href={`${baseUrl}/buyers`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
                   Buying a Home
                 </a>
@@ -81,6 +71,16 @@ const Footer = () => {
               <li>
                 <a href={`${baseUrl}/areas`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
                   Areas I Serve
+                </a>
+              </li>
+              <li>
+                <a href={`${baseUrl}/guides`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                  Guides
+                </a>
+              </li>
+              <li>
+                <a href={`${baseUrl}/blog`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                  Blog
                 </a>
               </li>
               <li>
@@ -156,10 +156,15 @@ const Footer = () => {
             <ul className="space-y-3 list-none !p-0 !m-0" style={{ paddingLeft: '0 !important' }}>
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-[#b7b7b7] flex-shrink-0 mt-0.5" />
-                <span className="font-body text-sm text-gray-400">
+                <a
+                  href="https://share.google/esdjTEKkBSewLOt9S"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors"
+                >
                   Unit B-201, 215 Queen St W<br />
                   Cambridge, ON N3C 1G6
-                </span>
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Phone size={18} className="text-[#b7b7b7] flex-shrink-0 mt-0.5" />

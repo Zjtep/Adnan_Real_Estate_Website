@@ -2,6 +2,8 @@ import React from 'react';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
 
+const CONTACT_CTA_IMAGE = '/images/myidealrealtor__1749596416_3652201906422112613_8288248211.jpg';
+
 const ContactCTA = () => {
   const { ref, isVisible } = useScrollAnimation(0.2);
 
@@ -9,7 +11,7 @@ const ContactCTA = () => {
     <section className="relative h-[50vh] md:h-[60vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2053&auto=format&fit=crop"
+          src={CONTACT_CTA_IMAGE}
           alt="Modern home exterior"
           width={1200}
           height={800}

@@ -9,13 +9,13 @@ const ContactMap = () => {
     <section className="w-full">
       <div className="h-[500px] w-full">
         <iframe
-          src={`https://www.google.com/maps?q=${encodeURIComponent(officeAddress)}&output=embed`}
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2897.584417812803!2d-80.32017909999999!3d43.4275089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882bf3669667a4a7%3A0x21257e04b60106c8!2sShaw%20Realty%20Group%2C%20Brokerage!5e0!3m2!1sen!2sca!4v1784566316372!5m2!1sen!2sca"
           width="100%"
           height="100%"
           style={{ border: 0 }}
           allowFullScreen
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
           title="Shaw Realty Group, Brokerage - Cambridge, Ontario Location"
         />
       </div>

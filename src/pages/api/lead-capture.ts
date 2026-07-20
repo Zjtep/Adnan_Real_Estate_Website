@@ -190,7 +190,7 @@ export const POST: APIRoute = async ({ request }) => {
       </div>
     `;
 
-    const toEmail = process.env.FORM_RECIPIENT || 'a.khan@shawrealtygroup.com';
+    const toEmail = process.env.FORM_RECIPIENT || 'adnankhanrealtor@gmail.com';
 
     const result = await resend.emails.send({
       from: 'Website Leads <leads@sitrixx.com>',

@@ -1,0 +1,43 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import GuidePostTemplate from '../../components/GuidePostTemplate';
+import PageLoader from '../../components/PageLoader';
+import { getGuideBySlug, getOtherGuides } from '../../data/guides';
+
+const { slug } = Astro.params;
+const guide = getGuideBySlug(slug ?? '');
+
+if (!guide) {
+  return new Response(null, { status: 404 });
+}
+
+const otherGuides = getOtherGuides(guide.slug);
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonicalURL}#article`,
+  headline: guide.title,
+  description: guide.metaDescription,
+  image: guide.heroImage,
+  datePublished: guide.publishDate,
+  dateModified: guide.updatedDate,
+  author: { '@id': 'https://www.soldbyadnan.com/#person' },
+  publisher: { '@id': 'https://www.soldbyadnan.com/#agent' },
+  mainEntityOfPage: canonicalURL.toString(),
+};
+---
+
+<MainLayout
+  pageClass="guide-post"
+  title={guide.metaTitle}
+  description={guide.metaDescription}
+  image={guide.heroImage}
+  additionalSchema={[articleSchema]}
+>
+  <PageLoader client:load>
+    <GuidePostTemplate guide={guide} otherGuides={otherGuides} client:load />
+  </PageLoader>
+</MainLayout>

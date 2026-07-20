@@ -2,6 +2,7 @@ import React from 'react';
 import type { Area } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
+import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
 
 interface AreaCTAProps {
   area: Area;
@@ -14,7 +15,9 @@ const AreaCTA = ({ area }: AreaCTAProps) => {
     <section className="relative h-[50vh] md:h-[60vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={area.secondaryImage}
+          src={unsplashSrc(area.secondaryImage)}
+          srcSet={unsplashSrcSet(area.secondaryImage)}
+          sizes="100vw"
           alt={`${area.name} homes`}
           width={1200}
           height={800}

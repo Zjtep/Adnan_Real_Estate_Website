@@ -1,0 +1,38 @@
+---
+import MainLayout from '../../layouts/main.astro';
+import BlogHero from '../../components/BlogHero';
+import BlogGrid from '../../components/BlogGrid';
+import ContactCTA from '../../components/ContactCTA';
+import PageLoader from '../../components/PageLoader';
+import { blogPosts } from '../../data/blog';
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${canonicalURL}#blog`,
+  name: 'Adnan Khan Realty Journal',
+  url: canonicalURL.toString(),
+  publisher: { '@id': 'https://www.soldbyadnan.com/#agent' },
+  blogPost: blogPosts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    url: new URL(`/blog/${post.slug}`, Astro.site).toString(),
+    datePublished: post.publishDate,
+  })),
+};
+---
+
+<MainLayout
+  pageClass="blog"
+  title="Real Estate Blog | Cambridge & Waterloo Region Insights | Adnan Khan"
+  description="Guides and market insights for buyers and sellers in Cambridge, Waterloo Region, and Southwestern Ontario, written by Adnan Khan."
+  additionalSchema={[blogSchema]}
+>
+  <PageLoader client:load>
+    <BlogHero client:load />
+    <BlogGrid client:load />
+    <ContactCTA client:load />
+  </PageLoader>
+</MainLayout>

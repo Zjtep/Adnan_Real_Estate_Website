@@ -49,6 +49,7 @@ export default defineConfig({
   base: '',
   site: 'https://www.soldbyadnan.com',
   output: 'server',
+  trailingSlash: 'never',
   devToolbar: {
     enabled: false,
   },
@@ -61,16 +62,25 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      // areas/[slug] is rendered on-demand (not prerendered), so the
-      // sitemap integration can't discover these routes on its own.
+      // areas/[slug], blog/[slug], and guides/[slug] are rendered on-demand (not prerendered),
+      // so the sitemap integration can't discover these routes on its own.
       customPages: [
-        'cambridge',
-        'waterloo',
-        'toronto',
-        'oakville',
-        'london',
-        'mississauga',
-      ].map((slug) => `https://www.soldbyadnan.com/areas/${slug}`),
+        ...[
+          'cambridge',
+          'waterloo',
+          'toronto',
+          'oakville',
+          'london',
+          'mississauga',
+        ].map((slug) => `https://www.soldbyadnan.com/areas/${slug}`),
+        ...[
+          'first-time-home-buyer-guide-cambridge-ontario',
+        ].map((slug) => `https://www.soldbyadnan.com/blog/${slug}`),
+        ...[
+          'complete-guide-to-selling-your-home',
+          'top-10-reasons-to-sell-your-home-in-summer-ontario',
+        ].map((slug) => `https://www.soldbyadnan.com/guides/${slug}`),
+      ],
     }),
     injectDevScript({scriptPath: '/generated/dev-only.js'}),
   ],

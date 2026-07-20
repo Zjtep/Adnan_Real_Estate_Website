@@ -14,6 +14,7 @@ const {
   title = "Adnan Khan Realty - Real Estate in Cambridge, Ontario",
   description = "Cambridge & Ontario's trusted real estate specialist. Expert guidance buying or selling, neighborhood insights, and personalized market advice from Adnan Khan.",
   image = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
+  additionalSchema = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -24,6 +25,7 @@ const sameAs = [
   'https://www.instagram.com/myidealrealtor_/',
   'https://www.realtor.ca/agent/2063458/adnan-khan-215-queen-st-w-unit-201b-cambridge-ontario-n3c1g6',
   'https://www.rate-my-agent.com/adnan-khan-ratings-cambridge-7940',
+  'https://www.youtube.com/@Shawrealtygroup',
 ];
 
 const personSchema = {
@@ -96,7 +98,6 @@ const businessSchema = {
     longitude: -80.3144,
   },
   areaServed: areas.map((area) => area.name),
-  priceRange: '$$',
   aggregateRating: aggregateRatingSchema,
   review: reviewSchema,
 };
@@ -129,7 +130,7 @@ const breadcrumbSchema = pathSegments.length > 0 ? {
     { name: 'Home', url: new URL('/', Astro.site).toString() },
     ...pathSegments.map((segment, index) => ({
       name: segment.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-      url: new URL(`/${pathSegments.slice(0, index + 1).join('/')}/`, Astro.site).toString(),
+      url: new URL(`/${pathSegments.slice(0, index + 1).join('/')}`, Astro.site).toString(),
     })),
   ].map((item, index) => ({
     '@type': 'ListItem',
@@ -139,7 +140,7 @@ const breadcrumbSchema = pathSegments.length > 0 ? {
   })),
 } : null;
 
-const structuredData = [businessSchema, personSchema, websiteSchema, webPageSchema, breadcrumbSchema].filter(Boolean);
+const structuredData = [businessSchema, personSchema, websiteSchema, webPageSchema, breadcrumbSchema, ...additionalSchema].filter(Boolean);
 ---
 
 <html lang="en" class={pageClass}>
@@ -171,6 +172,7 @@ const structuredData = [businessSchema, personSchema, websiteSchema, webPageSche
 <!-- Preload critical fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 /* Prevent any white borders or gaps */
 * {

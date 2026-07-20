@@ -42,11 +42,11 @@ const Navigation = () => {
   const navLinks = [
     { name: 'Home', href: `${baseUrl}/` },
     { name: 'About', href: `${baseUrl}/about` },
-    { name: 'Search Homes', href: 'https://www.realtor.ca/', external: true },
-    { name: 'Featured Listings', href: 'https://www.realtor.ca/map#Sort=6-D&IndividualId=2063458&IncludePins=1&Currency=CAD', external: true },
     { name: 'Buying a Home', href: `${baseUrl}/buyers` },
     { name: 'Selling Your Home', href: `${baseUrl}/sellers` },
     { name: 'Areas I Serve', href: `${baseUrl}/areas` },
+    { name: 'Guides', href: `${baseUrl}/guides` },
+    { name: 'Blog', href: `${baseUrl}/blog` },
     { name: 'Contact', href: `${baseUrl}/contact` }
   ];
 

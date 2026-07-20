@@ -8,12 +8,20 @@ export interface LifestyleFacet {
   description: string;
 }
 
+export interface VideoTour {
+  videoId: string;
+  videoTitle: string;
+  heading: string;
+  intro: string;
+}
+
 export interface Area {
   slug: string;
   name: string;
   region: string;
   tagline: string;
   cardBlurb: string;
+  metaDescription: string;
   heroImage: string;
   secondaryImage: string;
   paragraphs: string[];
@@ -24,6 +32,7 @@ export interface Area {
   // Populate as real, confirmed neighbourhood detail becomes available.
   // Shape: { name: 'Galt', description: 'Short, specific note about the area.' }
   neighbourhoods: Neighbourhood[];
+  videoTour?: VideoTour;
 }
 
 export const areas: Area[] = [
@@ -33,6 +42,7 @@ export const areas: Area[] = [
     region: 'Waterloo Region',
     tagline: 'Home Base',
     cardBlurb: "Where I live and work day to day, with established neighbourhoods, newer communities and homes along the Grand River.",
+    metaDescription: "Buying or selling in Cambridge, Ontario? Adnan Khan lives and works here daily, with firsthand knowledge of Galt, Preston, and Hespeler.",
     heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80',
     secondaryImage: 'https://images.unsplash.com/photo-1605146769289-440113cc3d00?q=80&w=1200&auto=format&fit=crop',
     paragraphs: [
@@ -49,6 +59,12 @@ export const areas: Area[] = [
       { label: 'Who It Tends To Suit', description: "People who want small-city pace without giving up highway access to the rest of the region, and who don't mind some variation in housing stock from block to block." },
     ],
     neighbourhoods: [],
+    videoTour: {
+      videoId: 'V8VuR2pqfFg',
+      videoTitle: 'A walkthrough of a home on Blossomfield Crescent in Galt, Cambridge',
+      heading: 'A Walkthrough In Galt',
+      intro: "A short walkthrough on Blossomfield Crescent, in the west end of Galt, one of the three original cores that make up Cambridge.",
+    },
   },
   {
     slug: 'waterloo',
@@ -56,6 +72,7 @@ export const areas: Area[] = [
     region: 'Waterloo Region',
     tagline: 'Just Next Door',
     cardBlurb: "A growing university and technology city with condos, family neighbourhoods and a wide range of housing options.",
+    metaDescription: "Buying or selling in Waterloo, Ontario? Adnan Khan helps you navigate student rentals near the universities and family homes across the city.",
     heroImage: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1920&q=80',
     secondaryImage: 'https://images.unsplash.com/photo-1576941089067-2de3c901e126?q=80&w=1200&auto=format&fit=crop',
     paragraphs: [
@@ -72,6 +89,12 @@ export const areas: Area[] = [
       { label: 'Who It Tends To Suit', description: "Investors looking at student rentals, tech workers wanting to be close to the office parks, and families who want good access to schools without being in Kitchener or Cambridge." },
     ],
     neighbourhoods: [],
+    videoTour: {
+      videoId: 'bpg9smr2XbM',
+      videoTitle: 'A walkthrough of a home on Redfox Road in Waterloo',
+      heading: 'A Walkthrough In Waterloo',
+      intro: "This tour on Redfox Road shows the kind of established, family-oriented street you'll find away from the university core.",
+    },
   },
   {
     slug: 'toronto',
@@ -79,6 +102,7 @@ export const areas: Area[] = [
     region: 'Greater Toronto Area',
     tagline: 'A Different Pace',
     cardBlurb: "Canada's largest real estate market, with everything from downtown condos to established family neighbourhoods.",
+    metaDescription: "Buying or selling in Toronto? Adnan Khan brings a careful process to the GTA's faster pace, with direct advice on financing, timing, and offers.",
     heroImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80',
     secondaryImage: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1200&auto=format&fit=crop',
     paragraphs: [
@@ -102,6 +126,7 @@ export const areas: Area[] = [
     region: 'Greater Toronto Area',
     tagline: 'Higher Stakes',
     cardBlurb: "A lakeside community known for established neighbourhoods, strong schools and higher-value homes.",
+    metaDescription: "Buying or selling in Oakville, Ontario? Adnan Khan brings a detail-first process to this Lake Ontario community's higher-value homes and sharp buyers.",
     heroImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80',
     secondaryImage: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1200&auto=format&fit=crop',
     paragraphs: [
@@ -125,6 +150,7 @@ export const areas: Area[] = [
     region: 'Southwestern Ontario',
     tagline: 'Further Afield',
     cardBlurb: "A growing Southwestern Ontario city with a mix of student housing, family neighbourhoods and newer developments.",
+    metaDescription: "Buying or selling in London, Ontario? Adnan Khan works London's market on its own timeline, separate from the GTA, with local support when you need it.",
     heroImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80',
     secondaryImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',
     paragraphs: [
@@ -148,6 +174,7 @@ export const areas: Area[] = [
     region: 'Greater Toronto Area',
     tagline: 'Dense and Diverse',
     cardBlurb: "A large and diverse market offering high-rise condos, established subdivisions and newer communities.",
+    metaDescription: "Buying or selling in Mississauga, Ontario? Adnan Khan helps you weigh a Square One condo against a subdivision home, or plan a move near Pearson.",
     heroImage: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920&q=80',
     secondaryImage: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1200&auto=format&fit=crop',
     paragraphs: [
