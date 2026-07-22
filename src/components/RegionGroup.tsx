@@ -27,7 +27,7 @@ const RegionGroup = ({ title, cities }: RegionGroupProps) => {
                 {city.name}
               </a>
             ) : (
-              <span className="font-body text-base sm:text-lg text-[#c4c4c4]">{city.name}</span>
+              <span className="font-body text-base sm:text-lg text-[#6c757d]">{city.name}</span>
             )}
           </li>
         ))}
