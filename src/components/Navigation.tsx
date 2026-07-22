@@ -78,7 +78,7 @@ const Navigation = () => {
             href={`${baseUrl}/`}
             className={`flex items-center gap-2 font-heading text-xl sm:text-2xl font-light tracking-wider transition-colors ${textColor}`}
           >
-            <img src="/logo.svg" alt="" className="h-7 w-7 sm:h-8 sm:w-8" />
+            <img src="/logo-icon.png" alt="" className="h-7 w-7 sm:h-8 sm:w-8" />
             ADNAN KHAN
           </a>
 
