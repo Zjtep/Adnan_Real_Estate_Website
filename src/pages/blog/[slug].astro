@@ -3,6 +3,9 @@ import MainLayout from '../../layouts/main.astro';
 import BlogPostTemplate from '../../components/BlogPostTemplate';
 import PageLoader from '../../components/PageLoader';
 import { getPostBySlug, getOtherPosts } from '../../data/blog';
+import { buildResponsiveImage } from '../../lib/localImage';
+import type { ImageMetadata } from 'astro';
+import firstTimeBuyerHero from '../../assets/content/blog-first-time-buyer-cambridge.jpg';
 
 const { slug } = Astro.params;
 const post = getPostBySlug(slug ?? '');
@@ -12,6 +15,13 @@ if (!post) {
 }
 
 const otherPosts = getOtherPosts(post.slug);
+
+const localHeroImages: Record<string, ImageMetadata> = {
+  'first-time-home-buyer-guide-cambridge-ontario': firstTimeBuyerHero,
+};
+const localHeroImage = localHeroImages[post.slug]
+  ? await buildResponsiveImage(localHeroImages[post.slug])
+  : undefined;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -38,6 +48,6 @@ const articleSchema = {
   additionalSchema={[articleSchema]}
 >
   <PageLoader client:load>
-    <BlogPostTemplate post={post} otherPosts={otherPosts} client:load />
+    <BlogPostTemplate post={post} otherPosts={otherPosts} localHeroImage={localHeroImage} client:load />
   </PageLoader>
 </MainLayout>

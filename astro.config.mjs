@@ -3,6 +3,8 @@ import vercel from '@astrojs/vercel/serverless';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import {blogPosts} from './src/data/blog.ts';
+import {guides} from './src/data/guides.ts';
 
 // Patches node_modules/vite/dist/client/client.mjs
 function patchViteErrorOverlay() {
@@ -73,14 +75,34 @@ export default defineConfig({
           'london',
           'mississauga',
         ].map((slug) => `https://www.soldbyadnan.com/areas/${slug}`),
-        ...[
-          'first-time-home-buyer-guide-cambridge-ontario',
-        ].map((slug) => `https://www.soldbyadnan.com/blog/${slug}`),
-        ...[
-          'complete-guide-to-selling-your-home',
-          'top-10-reasons-to-sell-your-home-in-summer-ontario',
-        ].map((slug) => `https://www.soldbyadnan.com/guides/${slug}`),
+        ...blogPosts.map(
+          (post) => `https://www.soldbyadnan.com/blog/${post.slug}`
+        ),
+        ...guides.map(
+          (guide) => `https://www.soldbyadnan.com/guides/${guide.slug}`
+        ),
       ],
+      // Reuse the same updatedDate that already powers each post/guide's
+      // JSON-LD dateModified, so the sitemap's lastmod matches reality.
+      serialize(item) {
+        const lastmodByUrl = new Map([
+          ...blogPosts.map((post) => [
+            `https://www.soldbyadnan.com/blog/${post.slug}`,
+            post.updatedDate,
+          ]),
+          ...guides.map((guide) => [
+            `https://www.soldbyadnan.com/guides/${guide.slug}`,
+            guide.updatedDate,
+          ]),
+        ]);
+
+        const lastmod = lastmodByUrl.get(item.url);
+        if (lastmod) {
+          item.lastmod = new Date(lastmod).toISOString();
+        }
+
+        return item;
+      },
     }),
     injectDevScript({scriptPath: '/generated/dev-only.js'}),
   ],

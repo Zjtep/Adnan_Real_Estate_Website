@@ -1,16 +1,21 @@
 import React from 'react';
+import type { ResponsiveImage } from '../lib/localImage';
 
-const SELLERS_HERO_IMAGE = '/images/myidealrealtor__1749596416_3652201906422124717_8288248211.jpg';
+interface SellersHeroProps {
+  heroImage: ResponsiveImage;
+}
 
-const SellersHero = () => {
+const SellersHero = ({ heroImage }: SellersHeroProps) => {
   return (
     <section className="relative h-[50vh] md:h-[70vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={SELLERS_HERO_IMAGE}
+          src={heroImage.src}
+          srcSet={heroImage.srcSet}
+          sizes="100vw"
           alt="Selling a Home"
-          width={1920}
-          height={1080}
+          width={heroImage.width}
+          height={heroImage.height}
           className="h-full w-full object-cover"
           fetchPriority="high"
           loading="eager"

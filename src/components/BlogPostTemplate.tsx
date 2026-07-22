@@ -2,6 +2,7 @@ import React from 'react';
 import type { BlogPost } from '../data/blog';
 import { baseUrl } from '../lib/base-url';
 import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+import type { ResponsiveImage } from '../lib/localImage';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
 import BlogPostHero from './BlogPostHero';
 import BlogPostBody from './BlogPostBody';
@@ -13,6 +14,7 @@ const TILE_WIDTHS = [200, 300, 400, 600];
 interface BlogPostTemplateProps {
   post: BlogPost;
   otherPosts: BlogPost[];
+  localHeroImage?: ResponsiveImage;
 }
 
 const MoreArticles = ({ otherPosts }: { otherPosts: BlogPost[] }) => {
@@ -66,10 +68,10 @@ const MoreArticles = ({ otherPosts }: { otherPosts: BlogPost[] }) => {
   );
 };
 
-const BlogPostTemplate = ({ post, otherPosts }: BlogPostTemplateProps) => {
+const BlogPostTemplate = ({ post, otherPosts, localHeroImage }: BlogPostTemplateProps) => {
   return (
     <>
-      <BlogPostHero post={post} />
+      <BlogPostHero post={post} localHeroImage={localHeroImage} />
       <BlogPostBody post={post} />
       <FAQSection
         heading="Frequently Asked Questions"

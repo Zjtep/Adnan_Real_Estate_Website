@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Area } from '../data/areas';
+import type { ResponsiveImage } from '../lib/localImage';
 import AreaHero from './AreaHero';
 import AreaOverview from './AreaOverview';
 import NeighbourhoodGrid from './NeighbourhoodGrid';
@@ -12,12 +13,13 @@ import VideoSection from './VideoSection';
 interface AreaPageTemplateProps {
   area: Area;
   otherAreas: Area[];
+  localHeroImage?: ResponsiveImage;
 }
 
-const AreaPageTemplate = ({ area, otherAreas }: AreaPageTemplateProps) => {
+const AreaPageTemplate = ({ area, otherAreas, localHeroImage }: AreaPageTemplateProps) => {
   return (
     <>
-      <AreaHero area={area} />
+      <AreaHero area={area} localHeroImage={localHeroImage} />
       <AreaOverview area={area} />
       <NeighbourhoodGrid area={area} />
       {area.videoTour && (

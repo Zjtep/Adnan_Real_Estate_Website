@@ -1,39 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import type { ResponsiveImage } from '../lib/localImage';
 
 const cities = ['Cambridge', 'Waterloo', 'Toronto', 'Oakville', 'London', 'Mississauga'];
 
-const slides = [
-  {
-    image: '/images/myidealrealtor__1749596416_3652201906421897867_8288248211.jpg',
-    alt: 'Modern Luxury Home Exterior'
-  },
-  {
-    image: '/images/myidealrealtor__1749596416_3652201906413513457_8288248211.jpg',
-    alt: 'Sunlit Living Room with Pool View'
-  },
-  {
-    image: '/images/myidealrealtor__1749596416_3652201906422015281_8288248211.jpg',
-    alt: 'Custom Kitchen Design'
-  },
-  {
-    image: '/images/myidealrealtor__1749596416_3652201906422124717_8288248211.jpg',
-    alt: 'Backyard Pool and Outdoor Living'
-  },
-  {
-    image: '/images/myidealrealtor__1749596416_3652201906413712514_8288248211.jpg',
-    alt: 'Contemporary Marble Kitchen'
-  },
-  {
-    image: '/images/myidealrealtor__1749596416_3652201906556217702_8288248211.jpg',
-    alt: 'Luxury Primary Bedroom Suite'
-  },
-  {
-    image: '/images/myidealrealtor__1749596416_3652201906422112613_8288248211.jpg',
-    alt: 'Elegant Outdoor Entertaining Space'
-  }
-];
+export interface HeroSlide extends ResponsiveImage {
+  alt: string;
+}
 
-const Hero = () => {
+interface HeroProps {
+  slides: HeroSlide[];
+}
+
+const Hero = ({ slides }: HeroProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [otherSlidesReady, setOtherSlidesReady] = useState(false);
@@ -79,10 +57,12 @@ const Hero = () => {
         >
           {(index === 0 || otherSlidesReady) && (
             <img
-              src={slide.image}
+              src={slide.src}
+              srcSet={slide.srcSet}
+              sizes="100vw"
               alt={slide.alt}
-              width={1920}
-              height={1080}
+              width={slide.width}
+              height={slide.height}
               className="h-full w-full object-cover"
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchPriority={index === 0 ? 'high' : 'low'}

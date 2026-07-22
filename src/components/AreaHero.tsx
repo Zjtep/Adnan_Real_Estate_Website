@@ -2,18 +2,20 @@ import React from 'react';
 import type { Area } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+import type { ResponsiveImage } from '../lib/localImage';
 
 interface AreaHeroProps {
   area: Area;
+  localHeroImage?: ResponsiveImage;
 }
 
-const AreaHero = ({ area }: AreaHeroProps) => {
+const AreaHero = ({ area, localHeroImage }: AreaHeroProps) => {
   return (
     <section className="relative h-[60vh] md:h-[80vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={unsplashSrc(area.heroImage)}
-          srcSet={unsplashSrcSet(area.heroImage)}
+          src={localHeroImage ? localHeroImage.src : unsplashSrc(area.heroImage)}
+          srcSet={localHeroImage ? localHeroImage.srcSet : unsplashSrcSet(area.heroImage)}
           sizes="100vw"
           alt={`${area.name}, Ontario`}
           width={1920}

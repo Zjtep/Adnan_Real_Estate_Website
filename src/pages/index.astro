@@ -7,6 +7,29 @@ import AboutPreview from '../components/AboutPreview';
 import LogoCarousel from '../components/LogoCarousel';
 import Testimonials from '../components/Testimonials';
 import FAQSection from '../components/FAQSection';
+import { buildResponsiveImage } from '../lib/localImage';
+import heroSlide1 from '../assets/hero/myidealrealtor__1749596416_3652201906421897867_8288248211.jpg';
+import heroSlide2 from '../assets/hero/myidealrealtor__1749596416_3652201906413513457_8288248211.jpg';
+import heroSlide3 from '../assets/hero/myidealrealtor__1749596416_3652201906422015281_8288248211.jpg';
+import heroSlide4 from '../assets/hero/myidealrealtor__1749596416_3652201906422124717_8288248211.jpg';
+import heroSlide5 from '../assets/hero/myidealrealtor__1749596416_3652201906413712514_8288248211.jpg';
+import heroSlide6 from '../assets/hero/myidealrealtor__1749596416_3652201906556217702_8288248211.jpg';
+import heroSlide7 from '../assets/hero/myidealrealtor__1749596416_3652201906422112613_8288248211.jpg';
+
+const heroSlides = await Promise.all(
+  [
+    { image: heroSlide1, alt: 'Modern Luxury Home Exterior' },
+    { image: heroSlide2, alt: 'Sunlit Living Room with Pool View' },
+    { image: heroSlide3, alt: 'Custom Kitchen Design' },
+    { image: heroSlide4, alt: 'Backyard Pool and Outdoor Living' },
+    { image: heroSlide5, alt: 'Contemporary Marble Kitchen' },
+    { image: heroSlide6, alt: 'Luxury Primary Bedroom Suite' },
+    { image: heroSlide7, alt: 'Elegant Outdoor Entertaining Space' },
+  ].map(async ({ image, alt }) => ({
+    ...(await buildResponsiveImage(image)),
+    alt,
+  }))
+);
 
 const homeFAQs = [
   {
@@ -33,7 +56,7 @@ const homeFAQs = [
 ---
 
 <MainLayout pageClass="home">
-<Hero client:load />
+<Hero client:load slides={heroSlides} />
 <AboutPreview client:load />
 <BuySellInvest client:load />
 <AreasPreview client:load />

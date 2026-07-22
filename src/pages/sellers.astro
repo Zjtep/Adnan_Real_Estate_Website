@@ -5,6 +5,10 @@ import SellersValuation from '../components/SellersValuation';
 import SellersProcess from '../components/SellersProcess';
 import PageLoader from '../components/PageLoader';
 import FAQSection from '../components/FAQSection';
+import { buildResponsiveImage } from '../lib/localImage';
+import sellersHeroImage from '../assets/hero/myidealrealtor__1749596416_3652201906422124717_8288248211.jpg';
+
+const heroImage = await buildResponsiveImage(sellersHeroImage);
 
 const sellersFAQs = [
   {
@@ -36,7 +40,7 @@ const sellersFAQs = [
   description="Thinking of selling in Cambridge or the Waterloo Region? Get a home valuation, marketing strategy, and expert guidance from Adnan Khan to sell for top dollar."
 >
   <PageLoader client:load>
-    <SellersHero client:load />
+    <SellersHero client:load heroImage={heroImage} />
     <SellersProcess client:load />
     <SellersValuation client:load />
     <FAQSection client:visible items={sellersFAQs} />

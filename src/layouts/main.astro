@@ -7,7 +7,6 @@ import Footer from '../components/Footer';
 import LeadCapturePopup from '../components/LeadCapturePopup';
 import { Toaster } from '../components/ui/sonner';
 import { areas } from '../data/areas';
-import { testimonials } from '../data/testimonials';
 
 const {
   pageClass = '',
@@ -20,7 +19,7 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const sameAs = [
-  'https://share.google/esdjTEKkBSewLOt9S',
+  'https://maps.google.com/?cid=2572326089795767621',
   'https://www.facebook.com/adnanmyidealrealtor/',
   'https://www.instagram.com/myidealrealtor_/',
   'https://www.realtor.ca/agent/2063458/adnan-khan-215-queen-st-w-unit-201b-cambridge-ontario-n3c1g6',
@@ -28,13 +27,15 @@ const sameAs = [
   'https://www.youtube.com/@Shawrealtygroup',
 ];
 
+const personImage = 'https://www.soldbyadnan.com/adnan_imasge.jpg';
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': 'https://www.soldbyadnan.com/#person',
   name: 'Adnan Khan',
   jobTitle: 'Sales Representative',
-  image,
+  image: personImage,
   telephone: '+1-519-505-6111',
   email: 'a.khan@shawrealtygroup.com',
   url: 'https://www.soldbyadnan.com/about',
@@ -53,32 +54,18 @@ const personSchema = {
   },
 };
 
-const reviewSchema = testimonials.map((testimonial) => ({
-  '@type': 'Review',
-  author: { '@type': 'Person', name: testimonial.name },
-  reviewBody: testimonial.text,
-  reviewRating: {
-    '@type': 'Rating',
-    ratingValue: testimonial.rating,
-    bestRating: 5,
-  },
-}));
-
-const aggregateRatingSchema = {
-  '@type': 'AggregateRating',
-  ratingValue: (
-    testimonials.reduce((sum, t) => sum + t.rating, 0) / testimonials.length
-  ).toFixed(1),
-  reviewCount: testimonials.length,
-  bestRating: 5,
-};
-
 const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'RealEstateAgent',
   '@id': 'https://www.soldbyadnan.com/#agent',
   name: 'Adnan Khan Realty',
   image,
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://www.soldbyadnan.com/logo.svg',
+    width: 500,
+    height: 500,
+  },
   url: 'https://www.soldbyadnan.com',
   telephone: '+1-519-505-6111',
   email: 'a.khan@shawrealtygroup.com',
@@ -98,8 +85,6 @@ const businessSchema = {
     longitude: -80.3144,
   },
   areaServed: areas.map((area) => area.name),
-  aggregateRating: aggregateRatingSchema,
-  review: reviewSchema,
 };
 
 const websiteSchema = {
@@ -123,7 +108,7 @@ const webPageSchema = {
 };
 
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
-const breadcrumbSchema = pathSegments.length > 0 ? {
+const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -138,7 +123,7 @@ const breadcrumbSchema = pathSegments.length > 0 ? {
     name: item.name,
     item: item.url,
   })),
-} : null;
+};
 
 const structuredData = [businessSchema, personSchema, websiteSchema, webPageSchema, breadcrumbSchema, ...additionalSchema].filter(Boolean);
 ---

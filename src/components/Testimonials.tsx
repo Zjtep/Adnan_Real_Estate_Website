@@ -1,26 +1,26 @@
-import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import { Button } from './ui/button';
+import React, { useEffect } from 'react';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
-import { testimonials } from '../data/testimonials';
+
+const WIDGET_ID = '019f873106c870008bfc3eac6dcdb9737e97';
+const WIDGET_SCRIPT_ID = `jotform-widget-script-${WIDGET_ID}`;
 
 const Testimonials = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const { ref, isVisible } = useScrollAnimation(0.2);
 
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
+  useEffect(() => {
+    if (document.getElementById(WIDGET_SCRIPT_ID)) return;
 
-  const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+    const script = document.createElement('script');
+    script.id = WIDGET_SCRIPT_ID;
+    script.src = `https://www.jotform.com/website-widgets/embed/${WIDGET_ID}`;
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
 
   return (
     <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-[#0a131e] text-white">
       <div className="max-w-5xl mx-auto">
-        {/* Section Header - More compact on mobile */}
-        <div 
+        <div
           ref={ref}
           className={`text-center mb-8 sm:mb-12 md:mb-16 animate-on-scroll animate-fade-up ${isVisible ? 'visible' : ''}`}
         >
@@ -33,73 +33,7 @@ const Testimonials = () => {
           </p>
         </div>
 
-        {/* Testimonial Carousel - More compact on mobile */}
-        <div className={`relative animate-on-scroll animate-scale ${isVisible ? 'visible' : ''}`}>
-          <div className="relative">
-            <Quote className="absolute -top-3 sm:-top-4 md:-top-6 left-0 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 text-white/10" />
-            
-            <div className="relative z-10 text-center px-2 sm:px-4 md:px-12">
-              {/* Desktop text */}
-              <p className="hidden md:block font-body text-lg md:text-xl lg:text-2xl font-light leading-relaxed text-white mb-6 sm:mb-8 md:mb-10 italic">
-                "{testimonials[currentIndex].text}"
-              </p>
-
-              {/* Mobile shorter text */}
-              <p className="md:hidden font-body text-base sm:text-lg font-light leading-relaxed text-white mb-6 italic">
-                "{testimonials[currentIndex].shortText}"
-              </p>
-
-              <div className="flex flex-col items-center gap-1 sm:gap-2">
-                <h4 className="font-heading text-base sm:text-lg md:text-xl text-white">
-                  {testimonials[currentIndex].name}
-                </h4>
-                <p className="font-body text-xs sm:text-sm text-white/60">
-                  {testimonials[currentIndex].location}
-                </p>
-                <div className="flex gap-0.5 sm:gap-1 mt-2 sm:mt-3">
-                  {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                    <span key={i} className="text-white text-base sm:text-lg md:text-xl">★</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Navigation Buttons - Smaller on mobile */}
-          <div className="flex justify-center gap-3 sm:gap-4 mt-8 sm:mt-10 md:mt-12">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={prevTestimonial}
-              className="border-white bg-transparent text-white hover:bg-white hover:text-[#0a131e] w-10 h-10 sm:w-12 sm:h-12 rounded-full transition-all duration-300"
-            >
-              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={nextTestimonial}
-              className="border-white bg-transparent text-white hover:bg-white hover:text-[#0a131e] w-10 h-10 sm:w-12 sm:h-12 rounded-full transition-all duration-300"
-            >
-              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-            </Button>
-          </div>
-
-          {/* Indicators - Smaller on mobile */}
-          <div className="flex justify-center gap-1.5 sm:gap-2 mt-6 sm:mt-8">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`h-1.5 sm:h-2 transition-all duration-300 ${
-                  index === currentIndex 
-                    ? 'w-6 sm:w-8 bg-white' 
-                    : 'w-1.5 sm:w-2 bg-white/30 hover:bg-white/50'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+        <div id={`JFWebsiteWidget-${WIDGET_ID}`} />
       </div>
     </section>
   );

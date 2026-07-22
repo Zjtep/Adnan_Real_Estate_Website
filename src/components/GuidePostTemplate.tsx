@@ -2,6 +2,7 @@ import React from 'react';
 import type { Guide } from '../data/guides';
 import { baseUrl } from '../lib/base-url';
 import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+import type { ResponsiveImage } from '../lib/localImage';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
 import GuidePostHero from './GuidePostHero';
 import GuidePostBody from './GuidePostBody';
@@ -13,6 +14,7 @@ const TILE_WIDTHS = [200, 300, 400, 600];
 interface GuidePostTemplateProps {
   guide: Guide;
   otherGuides: Guide[];
+  localHeroImage?: ResponsiveImage;
 }
 
 const MoreGuides = ({ otherGuides }: { otherGuides: Guide[] }) => {
@@ -66,10 +68,10 @@ const MoreGuides = ({ otherGuides }: { otherGuides: Guide[] }) => {
   );
 };
 
-const GuidePostTemplate = ({ guide, otherGuides }: GuidePostTemplateProps) => {
+const GuidePostTemplate = ({ guide, otherGuides, localHeroImage }: GuidePostTemplateProps) => {
   return (
     <>
-      <GuidePostHero guide={guide} />
+      <GuidePostHero guide={guide} localHeroImage={localHeroImage} />
       <GuidePostBody guide={guide} />
       <FAQSection
         heading="Frequently Asked Questions"

@@ -5,6 +5,10 @@ import BuyersProcess from '../components/BuyersProcess';
 import BuyersWhy from '../components/BuyersWhy';
 import PageLoader from '../components/PageLoader';
 import FAQSection from '../components/FAQSection';
+import { buildResponsiveImage } from '../lib/localImage';
+import buyersHeroImage from '../assets/hero/myidealrealtor__1749596416_3652201906698930439_8288248211.jpg';
+
+const heroImage = await buildResponsiveImage(buyersHeroImage);
 
 const buyersFAQs = [
   {
@@ -36,7 +40,7 @@ const buyersFAQs = [
   description="Buying a home in Cambridge or the Waterloo Region? Get step-by-step guidance and hands-on support from Adnan Khan through every stage of the process."
 >
   <PageLoader client:load>
-    <BuyersHero client:load />
+    <BuyersHero client:load heroImage={heroImage} />
     <BuyersProcess client:load />
     <BuyersWhy client:load />
     <FAQSection client:visible items={buyersFAQs} />

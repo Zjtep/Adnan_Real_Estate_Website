@@ -1,9 +1,11 @@
 import React from 'react';
 import type { BlogPost } from '../data/blog';
 import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+import type { ResponsiveImage } from '../lib/localImage';
 
 interface BlogPostHeroProps {
   post: BlogPost;
+  localHeroImage?: ResponsiveImage;
 }
 
 const formatDate = (dateStr: string) =>
@@ -13,13 +15,13 @@ const formatDate = (dateStr: string) =>
     day: 'numeric',
   });
 
-const BlogPostHero = ({ post }: BlogPostHeroProps) => {
+const BlogPostHero = ({ post, localHeroImage }: BlogPostHeroProps) => {
   return (
     <section className="relative h-[55vh] md:h-[70vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={unsplashSrc(post.heroImage)}
-          srcSet={unsplashSrcSet(post.heroImage)}
+          src={localHeroImage ? localHeroImage.src : unsplashSrc(post.heroImage)}
+          srcSet={localHeroImage ? localHeroImage.srcSet : unsplashSrcSet(post.heroImage)}
           sizes="100vw"
           alt={post.title}
           width={1920}

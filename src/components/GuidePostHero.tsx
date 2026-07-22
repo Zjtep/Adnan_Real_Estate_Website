@@ -1,9 +1,11 @@
 import React from 'react';
 import type { Guide } from '../data/guides';
 import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+import type { ResponsiveImage } from '../lib/localImage';
 
 interface GuidePostHeroProps {
   guide: Guide;
+  localHeroImage?: ResponsiveImage;
 }
 
 const formatDate = (dateStr: string) =>
@@ -13,13 +15,13 @@ const formatDate = (dateStr: string) =>
     day: 'numeric',
   });
 
-const GuidePostHero = ({ guide }: GuidePostHeroProps) => {
+const GuidePostHero = ({ guide, localHeroImage }: GuidePostHeroProps) => {
   return (
     <section className="relative h-[55vh] md:h-[70vh] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={unsplashSrc(guide.heroImage)}
-          srcSet={unsplashSrcSet(guide.heroImage)}
+          src={localHeroImage ? localHeroImage.src : unsplashSrc(guide.heroImage)}
+          srcSet={localHeroImage ? localHeroImage.srcSet : unsplashSrcSet(guide.heroImage)}
           sizes="100vw"
           alt={guide.title}
           width={1920}

@@ -3,6 +3,10 @@ import MainLayout from '../../layouts/main.astro';
 import GuidePostTemplate from '../../components/GuidePostTemplate';
 import PageLoader from '../../components/PageLoader';
 import { getGuideBySlug, getOtherGuides } from '../../data/guides';
+import { buildResponsiveImage } from '../../lib/localImage';
+import type { ImageMetadata } from 'astro';
+import sellingGuideHero from '../../assets/content/guide-selling-your-home.jpg';
+import summerSellingHero from '../../assets/content/guide-summer-selling.jpg';
 
 const { slug } = Astro.params;
 const guide = getGuideBySlug(slug ?? '');
@@ -12,6 +16,14 @@ if (!guide) {
 }
 
 const otherGuides = getOtherGuides(guide.slug);
+
+const localHeroImages: Record<string, ImageMetadata> = {
+  'complete-guide-to-selling-your-home': sellingGuideHero,
+  'top-10-reasons-to-sell-your-home-in-summer-ontario': summerSellingHero,
+};
+const localHeroImage = localHeroImages[guide.slug]
+  ? await buildResponsiveImage(localHeroImages[guide.slug])
+  : undefined;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -38,6 +50,6 @@ const articleSchema = {
   additionalSchema={[articleSchema]}
 >
   <PageLoader client:load>
-    <GuidePostTemplate guide={guide} otherGuides={otherGuides} client:load />
+    <GuidePostTemplate guide={guide} otherGuides={otherGuides} localHeroImage={localHeroImage} client:load />
   </PageLoader>
 </MainLayout>

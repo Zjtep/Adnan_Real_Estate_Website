@@ -157,7 +157,7 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-[#b7b7b7] flex-shrink-0 mt-0.5" />
                 <a
-                  href="https://share.google/esdjTEKkBSewLOt9S"
+                  href="https://maps.google.com/?cid=2572326089795767621"
                   target="_blank"
                   rel="noreferrer"
                   className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors"

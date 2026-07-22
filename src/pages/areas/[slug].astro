@@ -3,6 +3,9 @@ import MainLayout from '../../layouts/main.astro';
 import AreaPageTemplate from '../../components/AreaPageTemplate';
 import PageLoader from '../../components/PageLoader';
 import { areas, getAreaBySlug } from '../../data/areas';
+import { buildResponsiveImage } from '../../lib/localImage';
+import cambridgeHero from '../../assets/content/area-cambridge.jpg';
+import type { ImageMetadata } from 'astro';
 
 const { slug } = Astro.params;
 const area = getAreaBySlug(slug ?? '');
@@ -12,6 +15,13 @@ if (!area) {
 }
 
 const otherAreas = areas.filter((a) => a.slug !== area.slug);
+
+const localHeroImages: Record<string, ImageMetadata> = {
+  cambridge: cambridgeHero,
+};
+const localHeroImage = localHeroImages[area.slug]
+  ? await buildResponsiveImage(localHeroImages[area.slug])
+  : undefined;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -41,6 +51,6 @@ const serviceSchema = {
   additionalSchema={[serviceSchema]}
 >
   <PageLoader client:load>
-    <AreaPageTemplate area={area} otherAreas={otherAreas} client:load />
+    <AreaPageTemplate area={area} otherAreas={otherAreas} localHeroImage={localHeroImage} client:load />
   </PageLoader>
 </MainLayout>
