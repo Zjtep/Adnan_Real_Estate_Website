@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
 
-const WIDGET_ID = '019f873106c870008bfc3eac6dcdb9737e97';
+const WIDGET_ID = '019f87563e207000842ac5c163cb2ffe8781';
 const WIDGET_SCRIPT_ID = `jotform-widget-script-${WIDGET_ID}`;
 
 const Testimonials = () => {
