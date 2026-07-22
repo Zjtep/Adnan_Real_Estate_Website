@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { baseUrl } from '../lib/base-url';
 import type { ResponsiveImage } from '../lib/localImage';
-
-const cities = ['Cambridge', 'Waterloo', 'Toronto', 'Oakville', 'London', 'Mississauga'];
 
 export interface HeroSlide extends ResponsiveImage {
   alt: string;
@@ -93,49 +92,17 @@ const Hero = ({ slides }: HeroProps) => {
             >
               Cambridge &amp; Waterloo Region Real Estate Agent
             </h1>
-            <span
-              className="font-heading text-white/70"
-              style={{
-                fontSize: '0.7em',
-                fontWeight: 400,
-                letterSpacing: '0.3em',
-                textTransform: 'uppercase',
-                textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
-              }}
-            >
-              Serving
-            </span>
-            <div className="flex flex-wrap items-center justify-center gap-2 px-2">
-              {cities.map((city) => (
-                <span
-                  key={city}
-                  className="font-heading text-white border border-white/40 rounded-full"
-                  style={{
-                    fontSize: '0.8em',
-                    fontWeight: 300,
-                    letterSpacing: '0.04em',
-                    padding: '0.3em 0.8em',
-                    backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                    textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
-                  }}
-                >
-                  {city}
-                </span>
-              ))}
-            </div>
           </div>
 
           <a
-            href="https://www.realtor.ca/map#Sort=6-D&IndividualId=2063458&IncludePins=1&Currency=CAD"
-            target="_blank"
-            rel="noreferrer"
+            href={`${baseUrl}/contact`}
             className="group relative bg-transparent font-semibold px-6 py-3 text-sm border border-white overflow-hidden transition-all duration-300"
             style={{
               fontFamily: "'Cormorant Garamond', Georgia, serif",
               letterSpacing: '0.05em',
             }}
           >
-            <span className="relative z-10 inline-block text-white">FIND YOUR DREAM HOME</span>
+            <span className="relative z-10 inline-block text-white">TALK TO ADNAN</span>
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
 
@@ -168,46 +135,9 @@ const Hero = ({ slides }: HeroProps) => {
           >
             Cambridge &amp; Waterloo Region Real Estate Agent
           </h1>
-          <span
-            className="font-heading"
-            style={{
-              fontSize: '0.9em',
-              fontWeight: 400,
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color: 'rgba(255, 255, 255, 0.75)',
-              textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
-            }}
-          >
-            Serving
-          </span>
-          <div
-            className="flex flex-wrap items-center justify-center gap-3 px-6"
-            style={{ maxWidth: '56em' }}
-          >
-            {cities.map((city) => (
-              <span
-                key={city}
-                className="font-heading border border-white/40 rounded-full"
-                style={{
-                  fontSize: '1.1em',
-                  fontWeight: 300,
-                  letterSpacing: '0.06em',
-                  color: '#ffffff',
-                  padding: '0.5em 1.4em',
-                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                  textShadow: '0 0 0.556em rgba(0, 0, 0, 0.25)',
-                }}
-              >
-                {city}
-              </span>
-            ))}
-          </div>
 
           <a
-            href="https://www.realtor.ca/map#Sort=6-D&IndividualId=2063458&IncludePins=1&Currency=CAD"
-            target="_blank"
-            rel="noreferrer"
+            href={`${baseUrl}/contact`}
             className="group relative bg-transparent font-semibold px-8 py-4 text-lg border border-white overflow-hidden transition-all duration-300"
             style={{
               fontFamily: "'Cormorant Garamond', Georgia, serif",
@@ -218,7 +148,7 @@ const Hero = ({ slides }: HeroProps) => {
               className="relative z-10 inline-block transition-all duration-300"
               style={{ color: '#ffffff' }}
             >
-              FIND YOUR DREAM HOME
+              TALK TO ADNAN
             </span>
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
