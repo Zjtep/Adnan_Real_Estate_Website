@@ -3,14 +3,16 @@ import { areas } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
 import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+import type { ResponsiveImage } from '../lib/localImage';
 
-const CARD_WIDTHS = [400, 600, 900, 1200];
+export const CARD_WIDTHS = [400, 600, 900, 1200];
 
 interface AreasGridProps {
   showAskAboutAreaPrompt?: boolean;
+  localAreaImages?: Record<string, ResponsiveImage>;
 }
 
-const AreasGrid = ({ showAskAboutAreaPrompt = false }: AreasGridProps) => {
+const AreasGrid = ({ showAskAboutAreaPrompt = false, localAreaImages = {} }: AreasGridProps) => {
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   return (
@@ -30,7 +32,9 @@ const AreasGrid = ({ showAskAboutAreaPrompt = false }: AreasGridProps) => {
           ref={ref}
           className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 animate-on-scroll animate-fade-up ${isVisible ? 'visible' : ''}`}
         >
-          {areas.map((area) => (
+          {areas.map((area) => {
+            const localImage = localAreaImages[area.slug];
+            return (
             <a
               key={area.slug}
               href={`${baseUrl}/areas/${area.slug}`}
@@ -38,8 +42,8 @@ const AreasGrid = ({ showAskAboutAreaPrompt = false }: AreasGridProps) => {
             >
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <img
-                  src={unsplashSrc(area.heroImage, 600)}
-                  srcSet={unsplashSrcSet(area.heroImage, CARD_WIDTHS)}
+                  src={localImage ? localImage.src : unsplashSrc(area.heroImage, 600)}
+                  srcSet={localImage ? localImage.srcSet : unsplashSrcSet(area.heroImage, CARD_WIDTHS)}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   alt={area.name}
                   width={800}
@@ -65,7 +69,8 @@ const AreasGrid = ({ showAskAboutAreaPrompt = false }: AreasGridProps) => {
                 </span>
               </div>
             </a>
-          ))}
+            );
+          })}
         </div>
 
         {showAskAboutAreaPrompt && (

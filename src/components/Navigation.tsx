@@ -79,18 +79,19 @@ const Navigation = () => {
             className={`flex items-center gap-2 font-heading text-xl sm:text-2xl font-light tracking-wider transition-colors ${textColor}`}
           >
             <img src="/logo-icon.png" alt="" className="h-7 w-7 sm:h-8 sm:w-8" />
-            ADNAN KHAN
+            <span className="hidden sm:inline">ADNAN KHAN</span>
           </a>
 
           {/* Right - Contact Icons + Burger Menu */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Phone Icon - First */}
-            <a
-              href="tel:+15195056111"
-              className={`p-1.5 sm:p-2 rounded-full transition-all ${textColor} ${iconHoverBg}`}
-              title="Call"
-            >
-              <Phone size={18} className="sm:w-5 sm:h-5" />
+            {/* Phone Number - First, always visible, styled as a clear call-to-action */}
+            <a href="tel:+15195056111" className="group" title="Call (519) 505-6111">
+              <span className="flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#0a131e] group-hover:bg-[#1a2330] px-2.5 sm:px-4 py-1.5 sm:py-2.5 transition-colors duration-300">
+                <Phone size={16} className="sm:w-[18px] sm:h-[18px] flex-shrink-0 text-white" />
+                <span className="font-body text-xs sm:text-sm font-semibold text-white whitespace-nowrap">
+                  (519) 505-6111
+                </span>
+              </span>
             </a>
 
             {/* Email Icon - Second (closed envelope) */}

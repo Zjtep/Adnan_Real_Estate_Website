@@ -3,10 +3,15 @@ import { areas } from '../data/areas';
 import { baseUrl } from '../lib/base-url';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
 import { unsplashSrc, unsplashSrcSet } from '../lib/unsplash';
+import type { ResponsiveImage } from '../lib/localImage';
 
-const TILE_WIDTHS = [200, 300, 400, 600];
+export const TILE_WIDTHS = [200, 300, 400, 600];
 
-const AreasPreview = () => {
+interface AreasPreviewProps {
+  localAreaImages?: Record<string, ResponsiveImage>;
+}
+
+const AreasPreview = ({ localAreaImages = {} }: AreasPreviewProps) => {
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   return (
@@ -26,15 +31,17 @@ const AreasPreview = () => {
           ref={ref}
           className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-6 mb-8 sm:mb-10 md:mb-12 animate-on-scroll animate-fade-up ${isVisible ? 'visible' : ''}`}
         >
-          {areas.map((area) => (
+          {areas.map((area) => {
+            const localImage = localAreaImages[area.slug];
+            return (
             <a
               key={area.slug}
               href={`${baseUrl}/areas/${area.slug}`}
               className="group relative block h-32 sm:h-40 overflow-hidden"
             >
               <img
-                src={unsplashSrc(area.heroImage, 400)}
-                srcSet={unsplashSrcSet(area.heroImage, TILE_WIDTHS)}
+                src={localImage ? localImage.src : unsplashSrc(area.heroImage, 400)}
+                srcSet={localImage ? localImage.srcSet : unsplashSrcSet(area.heroImage, TILE_WIDTHS)}
                 sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw"
                 alt={area.name}
                 width={1920}
@@ -47,7 +54,8 @@ const AreasPreview = () => {
                 {area.name}
               </span>
             </a>
-          ))}
+            );
+          })}
         </div>
 
         <div className="text-center">

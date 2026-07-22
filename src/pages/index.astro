@@ -2,12 +2,13 @@
 import MainLayout from '../layouts/main.astro';
 import Hero from '../components/Hero';
 import BuySellInvest from '../components/BuySellInvest';
-import AreasPreview from '../components/AreasPreview';
+import AreasPreview, { TILE_WIDTHS } from '../components/AreasPreview';
 import AboutPreview from '../components/AboutPreview';
 import LogoCarousel from '../components/LogoCarousel';
 import Testimonials from '../components/Testimonials';
 import FAQSection from '../components/FAQSection';
 import { buildResponsiveImage } from '../lib/localImage';
+import { getAreaHeroImages } from '../lib/area-images';
 import heroSlide1 from '../assets/hero/myidealrealtor__1749596416_3652201906421897867_8288248211.jpg';
 import heroSlide2 from '../assets/hero/myidealrealtor__1749596416_3652201906413513457_8288248211.jpg';
 import heroSlide3 from '../assets/hero/myidealrealtor__1749596416_3652201906422015281_8288248211.jpg';
@@ -18,18 +19,20 @@ import heroSlide7 from '../assets/hero/myidealrealtor__1749596416_36522019064221
 
 const heroSlides = await Promise.all(
   [
-    { image: heroSlide1, alt: 'Modern Luxury Home Exterior' },
     { image: heroSlide2, alt: 'Sunlit Living Room with Pool View' },
     { image: heroSlide3, alt: 'Custom Kitchen Design' },
     { image: heroSlide4, alt: 'Backyard Pool and Outdoor Living' },
     { image: heroSlide5, alt: 'Contemporary Marble Kitchen' },
     { image: heroSlide6, alt: 'Luxury Primary Bedroom Suite' },
     { image: heroSlide7, alt: 'Elegant Outdoor Entertaining Space' },
+    { image: heroSlide1, alt: 'Modern Luxury Home Exterior' },
   ].map(async ({ image, alt }) => ({
     ...(await buildResponsiveImage(image)),
     alt,
   }))
 );
+
+const localAreaImages = await getAreaHeroImages(TILE_WIDTHS);
 
 const homeFAQs = [
   {
@@ -59,7 +62,7 @@ const homeFAQs = [
 <Hero client:load slides={heroSlides} />
 <AboutPreview client:load />
 <BuySellInvest client:load />
-<AreasPreview client:load />
+<AreasPreview client:load localAreaImages={localAreaImages} />
 <LogoCarousel client:load />
 <Testimonials client:load />
 <FAQSection

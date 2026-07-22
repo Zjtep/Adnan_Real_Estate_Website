@@ -2,9 +2,12 @@
 import MainLayout from '../../layouts/main.astro';
 import AreasHero from '../../components/AreasHero';
 import AreasOverview from '../../components/AreasOverview';
-import AreasGrid from '../../components/AreasGrid';
+import AreasGrid, { CARD_WIDTHS } from '../../components/AreasGrid';
 import ContactCTA from '../../components/ContactCTA';
 import PageLoader from '../../components/PageLoader';
+import { getAreaHeroImages } from '../../lib/area-images';
+
+const localAreaImages = await getAreaHeroImages(CARD_WIDTHS);
 ---
 
 <MainLayout
@@ -15,7 +18,7 @@ import PageLoader from '../../components/PageLoader';
   <PageLoader client:load>
     <AreasHero client:load />
     <AreasOverview client:load />
-    <AreasGrid client:load showAskAboutAreaPrompt />
+    <AreasGrid client:load showAskAboutAreaPrompt localAreaImages={localAreaImages} />
     <ContactCTA client:load />
   </PageLoader>
 </MainLayout>
