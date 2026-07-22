@@ -1,19 +1,26 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
+import { testimonials } from '../data/testimonials';
 
 const WIDGET_ID = '019f87563e207000842ac5c163cb2ffe8781';
 const WIDGET_SCRIPT_ID = `jotform-widget-script-${WIDGET_ID}`;
 
 const Testimonials = () => {
   const { ref, isVisible } = useScrollAnimation(0.2);
+  const [widgetLoaded, setWidgetLoaded] = useState(false);
 
   useEffect(() => {
-    if (document.getElementById(WIDGET_SCRIPT_ID)) return;
+    const existingScript = document.getElementById(WIDGET_SCRIPT_ID);
+    if (existingScript) {
+      setWidgetLoaded(true);
+      return;
+    }
 
     const script = document.createElement('script');
     script.id = WIDGET_SCRIPT_ID;
     script.src = `https://www.jotform.com/website-widgets/embed/${WIDGET_ID}`;
     script.async = true;
+    script.onload = () => setWidgetLoaded(true);
     document.body.appendChild(script);
   }, []);
 
@@ -33,7 +40,33 @@ const Testimonials = () => {
           </p>
         </div>
 
-        <div id={`JFWebsiteWidget-${WIDGET_ID}`} />
+        <div id={`JFWebsiteWidget-${WIDGET_ID}`} className={widgetLoaded ? '' : 'hidden'} />
+
+        {!widgetLoaded && (
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
+            {testimonials.map((testimonial) => (
+              <div
+                key={testimonial.id}
+                className="border border-white/10 rounded-lg p-6 sm:p-8"
+              >
+                <p className="font-body text-sm sm:text-base leading-relaxed text-white/90 italic mb-4">
+                  "{testimonial.text}"
+                </p>
+                <h4 className="font-heading text-base sm:text-lg text-white">
+                  {testimonial.name}
+                </h4>
+                <p className="font-body text-xs sm:text-sm text-white/60">
+                  {testimonial.location}
+                </p>
+                <div className="flex gap-0.5 mt-2">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <span key={i} className="text-white text-base">★</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

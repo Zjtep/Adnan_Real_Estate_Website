@@ -3,8 +3,65 @@ import vercel from '@astrojs/vercel/serverless';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import {execSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {blogPosts} from './src/data/blog.ts';
 import {guides} from './src/data/guides.ts';
+
+const rootDir = fileURLToPath(new URL('.', import.meta.url));
+
+// Pages with no publishDate/updatedDate field of their own (static marketing
+// pages, area pages) fall back to the last git commit date that touched
+// their source, so lastmod still reflects a real modification time instead
+// of being omitted.
+function getLastCommitDate(...relativePaths) {
+  let latest;
+  for (const relativePath of relativePaths) {
+    try {
+      const output = execSync(`git log -1 --format=%cI -- "${relativePath}"`, {
+        cwd: rootDir,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+        .toString()
+        .trim();
+      if (!output) continue;
+      const date = new Date(output);
+      if (!latest || date > latest) {
+        latest = date;
+      }
+    } catch {
+      // No git history available (e.g. shallow clone) - leave lastmod unset.
+    }
+  }
+  return latest;
+}
+
+const staticPageLastmod = new Map([
+  ['https://www.soldbyadnan.com/', getLastCommitDate('src/pages/index.astro')],
+  ['https://www.soldbyadnan.com/about', getLastCommitDate('src/pages/about.astro')],
+  [
+    'https://www.soldbyadnan.com/areas',
+    getLastCommitDate('src/pages/areas/index.astro', 'src/data/areas.ts'),
+  ],
+  ['https://www.soldbyadnan.com/blog', getLastCommitDate('src/pages/blog/index.astro')],
+  ['https://www.soldbyadnan.com/buyers', getLastCommitDate('src/pages/buyers.astro')],
+  ['https://www.soldbyadnan.com/contact', getLastCommitDate('src/pages/contact.astro')],
+  ['https://www.soldbyadnan.com/guides', getLastCommitDate('src/pages/guides/index.astro')],
+  [
+    'https://www.soldbyadnan.com/privacy-policy',
+    getLastCommitDate('src/pages/privacy-policy.astro'),
+  ],
+  ['https://www.soldbyadnan.com/sellers', getLastCommitDate('src/pages/sellers.astro')],
+  [
+    'https://www.soldbyadnan.com/terms-of-service',
+    getLastCommitDate('src/pages/terms-of-service.astro'),
+  ],
+]);
+
+const areaPageLastmod = getLastCommitDate(
+  'src/pages/areas/[slug].astro',
+  'src/data/areas.ts'
+);
 
 // Patches node_modules/vite/dist/client/client.mjs
 function patchViteErrorOverlay() {
@@ -84,6 +141,8 @@ export default defineConfig({
       ],
       // Reuse the same updatedDate that already powers each post/guide's
       // JSON-LD dateModified, so the sitemap's lastmod matches reality.
+      // Everything else (hub pages, static pages, area pages) falls back to
+      // its last git commit date via staticPageLastmod/areaPageLastmod.
       serialize(item) {
         const lastmodByUrl = new Map([
           ...blogPosts.map((post) => [
@@ -96,7 +155,16 @@ export default defineConfig({
           ]),
         ]);
 
-        const lastmod = lastmodByUrl.get(item.url);
+        let lastmod = lastmodByUrl.get(item.url);
+
+        if (!lastmod && staticPageLastmod.has(item.url)) {
+          lastmod = staticPageLastmod.get(item.url);
+        }
+
+        if (!lastmod && item.url.startsWith('https://www.soldbyadnan.com/areas/')) {
+          lastmod = areaPageLastmod;
+        }
+
         if (lastmod) {
           item.lastmod = new Date(lastmod).toISOString();
         }

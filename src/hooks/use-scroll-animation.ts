@@ -22,10 +22,17 @@ export const useScrollAnimation = (threshold = 0.1) => {
       observer.observe(currentRef);
     }
 
+    // Safety net: very tall sections can sit in the viewport without ever
+    // crossing the intersection threshold (visible px / total height stays
+    // below it), which would otherwise leave real content stuck at
+    // opacity: 0 forever. Reveal unconditionally after a short delay.
+    const fallback = window.setTimeout(() => setIsVisible(true), 1500);
+
     return () => {
       if (currentRef) {
         observer.unobserve(currentRef);
       }
+      window.clearTimeout(fallback);
     };
   }, [threshold]);
 

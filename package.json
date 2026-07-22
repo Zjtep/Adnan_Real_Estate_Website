@@ -6,6 +6,7 @@
     "predev": "npx kill-port 3000 || true",
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/submit-indexnow.mjs || true",
     "preview": "astro build && wrangler dev",
     "astro": "astro",
     "cf-typegen": "wrangler types",

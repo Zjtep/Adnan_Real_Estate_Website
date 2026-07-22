@@ -59,7 +59,7 @@ const businessSchema = {
   '@type': 'RealEstateAgent',
   '@id': 'https://www.soldbyadnan.com/#agent',
   name: 'Adnan Khan Realty',
-  image,
+  image: personImage,
   logo: {
     '@type': 'ImageObject',
     url: 'https://www.soldbyadnan.com/logo.svg',
@@ -183,6 +183,15 @@ overflow-x: hidden;
 -moz-osx-font-smoothing: grayscale;
 }
 </style>
+<noscript>
+<style>
+/* Scroll-triggered fade-ins never fire without JS; show content immediately. */
+.animate-on-scroll {
+opacity: 1 !important;
+transform: none !important;
+}
+</style>
+</noscript>
 </head>
 <body class="__DARK_MODE_CLASS__">
 <Navigation client:load />
