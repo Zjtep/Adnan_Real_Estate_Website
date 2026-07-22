@@ -1,0 +1,56 @@
+---
+import MainLayout from '../layouts/main.astro';
+import HomesForSaleHero from '../components/HomesForSaleHero';
+import HomesForSaleOverview from '../components/HomesForSaleOverview';
+import AreasPreview from '../components/AreasPreview';
+import ContactCTA from '../components/ContactCTA';
+import PageLoader from '../components/PageLoader';
+import FAQSection from '../components/FAQSection';
+
+const homesForSaleFAQs = [
+  {
+    question: 'Are the listings I find through this page up to date?',
+    answer:
+      "Yes. Rather than publishing a static list on this site that can go stale, this page links to Adnan's live Realtor.ca search, which pulls directly from the MLS, so listings are current the moment you search.",
+  },
+  {
+    question: 'Can I search homes for sale without contacting Adnan first?',
+    answer:
+      "Absolutely. The live search is open to browse on your own, no account or contact required. Most buyers just get more out of a quick conversation first, since Adnan can narrow the search and flag homes worth prioritizing.",
+  },
+  {
+    question: 'How do I get notified about new listings as soon as they come up?',
+    answer:
+      'Tell Adnan your budget, must-haves, and preferred neighbourhoods, and he can set up a saved search that alerts you the moment a matching home hits the market.',
+  },
+  {
+    question: 'Do you only show homes you personally have listed?',
+    answer:
+      "No. The live search covers every home listed on the MLS in Cambridge and the Waterloo Region, not just Adnan's own listings, so you're seeing the full market.",
+  },
+  {
+    question: "What if I'm looking outside Cambridge, in Waterloo, Toronto, or another area?",
+    answer:
+      'Adnan works across the Waterloo Region and into the Greater Toronto Area and southwestern Ontario. The same live search covers those areas too, or reach out directly with the city you have in mind.',
+  },
+];
+---
+
+<MainLayout
+  pageClass="homes-for-sale"
+  title="Homes for Sale in Cambridge, Ontario | Adnan Khan Realty"
+  description="Search live MLS listings for homes for sale in Cambridge and the Waterloo Region, or tell Adnan Khan what you're looking for and get a curated shortlist."
+>
+  <PageLoader client:load>
+    <HomesForSaleHero client:load />
+    <HomesForSaleOverview client:load />
+    <AreasPreview client:load />
+    <FAQSection
+      client:visible
+      heading="Frequently Asked Questions"
+      subheading="Common questions about searching for homes for sale in Cambridge and the Waterloo Region."
+      items={homesForSaleFAQs}
+    />
+    <ContactCTA client:load />
+  </PageLoader>
+</MainLayout>

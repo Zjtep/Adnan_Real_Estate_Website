@@ -43,6 +43,7 @@ const Navigation = () => {
     { name: 'Home', href: `${baseUrl}/` },
     { name: 'About', href: `${baseUrl}/about` },
     { name: 'Buying a Home', href: `${baseUrl}/buyers` },
+    { name: 'Homes for Sale', href: `${baseUrl}/homes-for-sale` },
     { name: 'Selling Your Home', href: `${baseUrl}/sellers` },
     { name: 'Areas I Serve', href: `${baseUrl}/areas` },
     { name: 'Guides', href: `${baseUrl}/guides` },

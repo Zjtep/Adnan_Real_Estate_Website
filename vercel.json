@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/listings", "destination": "/homes-for-sale", "permanent": true },
+    { "source": "/listings/", "destination": "/homes-for-sale", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -3,6 +3,7 @@ import MainLayout from '../layouts/main.astro';
 import SellersHero from '../components/SellersHero';
 import SellersValuation from '../components/SellersValuation';
 import SellersProcess from '../components/SellersProcess';
+import SellersWhy from '../components/SellersWhy';
 import PageLoader from '../components/PageLoader';
 import FAQSection from '../components/FAQSection';
 import { buildResponsiveImage } from '../lib/localImage';
@@ -43,6 +44,7 @@ const sellersFAQs = [
     <SellersHero client:load heroImage={heroImage} />
     <SellersProcess client:load />
     <SellersValuation client:load />
+    <SellersWhy client:load />
     <FAQSection client:visible items={sellersFAQs} />
   </PageLoader>
 </MainLayout>
