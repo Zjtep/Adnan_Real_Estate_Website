@@ -40,7 +40,18 @@ const Testimonials = () => {
           </p>
         </div>
 
-        <div id={`JFWebsiteWidget-${WIDGET_ID}`} className={widgetLoaded ? '' : 'hidden'} />
+        {/*
+          JotForm's script renders its own markup (including ~25 review-avatar
+          <img> tags with no width/height of their own) asynchronously well
+          after this div mounts - measured up to a few seconds, growing from
+          0 to ~355px. We don't control that markup, so the CLS-safe fix on
+          our side is reserving the space up front instead of letting the
+          page jump when it resolves.
+        */}
+        <div
+          id={`JFWebsiteWidget-${WIDGET_ID}`}
+          className={widgetLoaded ? 'min-h-[380px]' : 'hidden'}
+        />
 
         {!widgetLoaded && (
           <div className="grid gap-6 sm:gap-8 md:grid-cols-2">

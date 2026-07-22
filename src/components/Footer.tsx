@@ -11,9 +11,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-8">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-heading text-2xl font-light tracking-wider mb-4">
-              ADNAN KHAN
-            </h3>
+            <img
+              src="/logo_with_words.png"
+              alt="Adnan Khan Real Estate Group"
+              className="h-10 w-auto mb-4"
+            />
             <p className="font-body text-sm text-gray-400 leading-relaxed mb-1">
               Cambridge & Ontario's Premier Real Estate Specialist
             </p>

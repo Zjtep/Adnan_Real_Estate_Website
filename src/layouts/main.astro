@@ -131,7 +131,9 @@ const structuredData = [businessSchema, personSchema, websiteSchema, webPageSche
 <html lang="en" class={pageClass}>
 <head>
 <meta charset="utf-8" />
-<link rel="icon" type="image/png" href="/favicon.ico" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
@@ -183,15 +185,6 @@ overflow-x: hidden;
 -moz-osx-font-smoothing: grayscale;
 }
 </style>
-<noscript>
-<style>
-/* Scroll-triggered fade-ins never fire without JS; show content immediately. */
-.animate-on-scroll {
-opacity: 1 !important;
-transform: none !important;
-}
-</style>
-</noscript>
 </head>
 <body class="__DARK_MODE_CLASS__">
 <Navigation client:load />

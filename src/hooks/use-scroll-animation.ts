@@ -5,10 +5,24 @@ export const useScrollAnimation = (threshold = 0.1) => {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const currentRef = ref.current;
+    if (!currentRef) return;
+
+    // .animate-on-scroll is opaque by default (see global.css) so content
+    // is never hidden behind hydration delay, slow networks, or missing JS.
+    // Only arm the hidden state once this effect has actually run, then
+    // reveal it the same way regardless of how long that takes.
+    currentRef.style.opacity = '0';
+
+    const reveal = () => {
+      currentRef.style.opacity = '';
+      setIsVisible(true);
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true);
+          reveal();
         }
       },
       {
@@ -17,21 +31,15 @@ export const useScrollAnimation = (threshold = 0.1) => {
       }
     );
 
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
+    observer.observe(currentRef);
 
     // Safety net: very tall sections can sit in the viewport without ever
     // crossing the intersection threshold (visible px / total height stays
-    // below it), which would otherwise leave real content stuck at
-    // opacity: 0 forever. Reveal unconditionally after a short delay.
-    const fallback = window.setTimeout(() => setIsVisible(true), 1500);
+    // below it), which would otherwise leave real content stuck hidden.
+    const fallback = window.setTimeout(reveal, 1500);
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.unobserve(currentRef);
       window.clearTimeout(fallback);
     };
   }, [threshold]);

@@ -74,10 +74,11 @@ const Navigation = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Left - Logo */}
-          <a 
+          <a
             href={`${baseUrl}/`}
-            className={`font-heading text-xl sm:text-2xl font-light tracking-wider transition-colors ${textColor}`}
+            className={`flex items-center gap-2 font-heading text-xl sm:text-2xl font-light tracking-wider transition-colors ${textColor}`}
           >
+            <img src="/logo.svg" alt="" className="h-7 w-7 sm:h-8 sm:w-8" />
             ADNAN KHAN
           </a>
 
@@ -151,9 +152,7 @@ const Navigation = () => {
         <div className="flex flex-col h-full">
           {/* Menu Header - No border */}
           <div className="flex items-center justify-between px-6 sm:px-8 py-8 sm:py-10">
-            <h2 className="font-heading text-xl sm:text-2xl font-light tracking-[0.2em] text-white whitespace-nowrap">
-              ADNAN KHAN
-            </h2>
+            <img src="/logo_with_words.png" alt="Adnan Khan Real Estate Group" className="h-8 sm:h-9 w-auto" />
             <button
               onClick={() => setIsOpen(false)}
               className="p-2 rounded-full hover:bg-white/10 transition-colors text-white flex-shrink-0 ml-4"
