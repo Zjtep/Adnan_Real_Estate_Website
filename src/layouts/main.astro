@@ -18,6 +18,9 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
+// Social scrapers need an absolute URL; callers may pass a root-relative path.
+const ogImage = new URL(image, Astro.site).href;
+
 const sameAs = [
   'https://ca.linkedin.com/in/adnan-khan-b000b01a7',
   'https://maps.google.com/?cid=2572326089795767621',
@@ -168,13 +171,13 @@ const structuredData = [businessSchema, personSchema, websiteSchema, webPageSche
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
-<meta property="og:image" content={image} />
+<meta property="og:image" content={ogImage} />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={image} />
+<meta name="twitter:image" content={ogImage} />
 
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
 
