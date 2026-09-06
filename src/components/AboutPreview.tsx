@@ -97,7 +97,7 @@ const AboutPreview = () => {
                   }}
                 />
                 <p className="font-body text-xs sm:text-sm text-[#6c757d] !mb-0">
-                  <span className="font-semibold text-[#0a131e]">Cambridge Expert</span>
+                  <span className="font-semibold text-[#0a131e]">Cambridge-Focused</span>
                 </p>
               </div>
             </div>

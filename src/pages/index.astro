@@ -5,7 +5,6 @@ import BuySellInvest from '../components/BuySellInvest';
 import AreasPreview, { TILE_WIDTHS } from '../components/AreasPreview';
 import AboutPreview from '../components/AboutPreview';
 import LogoCarousel from '../components/LogoCarousel';
-import Testimonials from '../components/Testimonials';
 import FAQSection from '../components/FAQSection';
 import { buildResponsiveImage } from '../lib/localImage';
 import { getAreaHeroImages } from '../lib/area-images';
@@ -64,7 +63,6 @@ const homeFAQs = [
 <BuySellInvest client:load />
 <AreasPreview client:load localAreaImages={localAreaImages} />
 <LogoCarousel client:load />
-<Testimonials client:load />
 <FAQSection
   client:visible
   heading="Common Questions"

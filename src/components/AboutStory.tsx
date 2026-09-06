@@ -56,7 +56,7 @@ const AboutStory = () => {
           >
             <div className="relative h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden">
               <img
-                src="/adnan_imasge.jpg"
+                src="/adnan_image.jpg"
                 alt="Adnan Khan - Real Estate Specialist"
                 width={606}
                 height={698}

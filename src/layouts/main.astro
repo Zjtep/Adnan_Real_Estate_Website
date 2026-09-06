@@ -19,15 +19,15 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const sameAs = [
+  'https://ca.linkedin.com/in/adnan-khan-b000b01a7',
   'https://maps.google.com/?cid=2572326089795767621',
   'https://www.facebook.com/adnanmyidealrealtor/',
   'https://www.instagram.com/myidealrealtor_/',
   'https://www.realtor.ca/agent/2063458/adnan-khan-215-queen-st-w-unit-201b-cambridge-ontario-n3c1g6',
   'https://www.rate-my-agent.com/adnan-khan-ratings-cambridge-7940',
-  'https://www.youtube.com/@Shawrealtygroup',
 ];
 
-const personImage = 'https://www.soldbyadnan.com/adnan_imasge.jpg';
+const personImage = 'https://www.soldbyadnan.com/adnan_image.jpg';
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -85,6 +85,18 @@ const businessSchema = {
     longitude: -80.3201791,
   },
   areaServed: areas.map((area) => area.name),
+  knowsAbout: [
+    'Cambridge, Ontario real estate',
+    'Waterloo Region real estate',
+    'Kitchener real estate',
+    'Galt, Preston and Hespeler neighbourhoods',
+    'first-time home buyers',
+    'residential real estate sales',
+    'real estate investment properties',
+    'home valuations and pricing',
+    'purchase plus improvements mortgages',
+    'selling a home in Ontario',
+  ],
 };
 
 const websiteSchema = {
