@@ -71,6 +71,16 @@ const Footer = () => {
                 </a>
               </li>
               <li>
+                <a href={`${baseUrl}/first-time-buyers`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                  First-Time Buyers
+                </a>
+              </li>
+              <li>
+                <a href={`${baseUrl}/investors`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
+                  Investors
+                </a>
+              </li>
+              <li>
                 <a href={`${baseUrl}/areas`} className="font-body text-sm text-gray-400 hover:text-[#b7b7b7] transition-colors">
                   Areas I Serve
                 </a>

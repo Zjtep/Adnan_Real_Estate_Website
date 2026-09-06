@@ -25,7 +25,7 @@ const panels = [
     title: 'Invest',
     description: 'Discover the secrets to smart real estate investing. Click here to unlock opportunities and grow your portfolio.',
     cta: 'Build Your Net Worth Today!',
-    href: `${baseUrl}/contact`,
+    href: `${baseUrl}/investors`,
   },
 ];
 

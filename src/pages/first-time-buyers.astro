@@ -1,0 +1,42 @@
+---
+import MainLayout from '../layouts/main.astro';
+import PageLoader from '../components/PageLoader';
+import ServicePageTemplate from '../components/ServicePageTemplate';
+import FAQSection from '../components/FAQSection';
+import { getServiceBySlug } from '../data/services';
+
+const page = getServiceBySlug('first-time-buyers')!;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${canonicalURL}#service`,
+  name: 'First-Time Home Buyer Representation',
+  serviceType: page.serviceType,
+  description: page.metaDescription,
+  provider: { '@id': 'https://www.soldbyadnan.com/#agent' },
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Regional Municipality of Waterloo, Ontario, Canada',
+  },
+  audience: {
+    '@type': 'Audience',
+    audienceType: 'First-time home buyers',
+  },
+};
+---
+
+<MainLayout
+  pageClass="service-page"
+  title={page.metaTitle}
+  description={page.metaDescription}
+  image={page.heroImage}
+  additionalSchema={[serviceSchema]}
+>
+  <PageLoader client:load>
+    <ServicePageTemplate page={page} client:load />
+    <FAQSection client:visible heading="First-Time Buyer Questions" items={page.faqs} />
+  </PageLoader>
+</MainLayout>

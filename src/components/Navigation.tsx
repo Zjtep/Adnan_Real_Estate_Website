@@ -44,6 +44,8 @@ const Navigation = () => {
     { name: 'About', href: `${baseUrl}/about` },
     { name: 'Buying a Home', href: `${baseUrl}/buyers` },
     { name: 'Selling Your Home', href: `${baseUrl}/sellers` },
+    { name: 'First-Time Buyers', href: `${baseUrl}/first-time-buyers` },
+    { name: 'Investors', href: `${baseUrl}/investors` },
     { name: 'Areas I Serve', href: `${baseUrl}/areas` },
     { name: 'Guides', href: `${baseUrl}/guides` },
     { name: 'Blog', href: `${baseUrl}/blog` },
