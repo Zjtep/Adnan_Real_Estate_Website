@@ -55,9 +55,9 @@ const Testimonials = () => {
 
         {!widgetLoaded && (
           <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
-            {testimonials.map((testimonial) => (
+            {testimonials.map((testimonial, index) => (
               <div
-                key={testimonial.id}
+                key={index}
                 className="border border-white/10 rounded-lg p-6 sm:p-8"
               >
                 <p className="font-body text-sm sm:text-base leading-relaxed text-white/90 italic mb-4">

@@ -16,11 +16,12 @@ if (!post) {
 
 const otherPosts = getOtherPosts(post.slug);
 
+// Keyed by the photo it stands in for, so picking a new photo in the editor works.
 const localHeroImages: Record<string, ImageMetadata> = {
-  'first-time-home-buyer-guide-cambridge-ontario': firstTimeBuyerHero,
+  'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80': firstTimeBuyerHero,
 };
-const localHeroImage = localHeroImages[post.slug]
-  ? await buildResponsiveImage(localHeroImages[post.slug])
+const localHeroImage = localHeroImages[post.heroImage]
+  ? await buildResponsiveImage(localHeroImages[post.heroImage])
   : undefined;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -31,7 +32,7 @@ const articleSchema = {
   '@id': `${canonicalURL}#article`,
   headline: post.title,
   description: post.metaDescription,
-  image: post.heroImage,
+  image: new URL(post.heroImage, Astro.site).href,
   datePublished: post.publishDate,
   dateModified: post.updatedDate,
   author: { '@id': 'https://www.soldbyadnan.com/#person' },

@@ -4,11 +4,24 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import {execSync} from 'node:child_process';
+import {readdirSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {blogPosts} from './src/data/blog.ts';
 import {guides} from './src/data/guides.ts';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
+
+// Read directly because src/data/blog.ts uses import.meta.glob, which isn't
+// available while this config is loading.
+const blogDir = new URL('./src/data/blog-posts/', import.meta.url);
+const blogPosts = readdirSync(blogDir)
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => {
+    const post = JSON.parse(readFileSync(new URL(file, blogDir), 'utf8'));
+    return {
+      slug: file.replace(/\.json$/, ''),
+      updatedDate: post.updatedDate || post.publishDate,
+    };
+  });
 
 // Pages with no publishDate/updatedDate field of their own (static marketing
 // pages, area pages) fall back to the last git commit date that touched
