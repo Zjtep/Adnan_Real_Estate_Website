@@ -1,0 +1,142 @@
+# Editor setup for https://app.pagescms.org
+# Saves are committed to this repo, and Vercel deploys them.
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 3MB
+  rename: safe
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/data/blog-posts
+    filename: "{primary}.json"
+    format: json
+    operations:
+      # The filename is the page address, so renaming would break links.
+      rename: false
+    view:
+      primary: title
+      fields: [title, category, publishDate]
+      sort: [publishDate, title]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: The page address is made from this title when you first save.
+      - name: heroImage
+        label: Main photo
+        type: image
+        required: true
+        description: A wide photo works best, about 1920 pixels across.
+      - name: category
+        label: Category
+        type: string
+        required: true
+        description: For example, Buying a Home.
+      - name: publishDate
+        label: Publish date
+        type: date
+        required: true
+        description: Shown on the post. The post goes live when you save, even if this date is in the future.
+      - name: updatedDate
+        label: Last updated
+        type: date
+        default: ""
+        description: Change this when you make a real update to an older post.
+      - name: excerpt
+        label: Short summary
+        type: text
+        required: true
+        description: One or two sentences, shown on the blog page.
+      - name: intro
+        label: Opening paragraph
+        type: text
+        required: true
+      - name: sections
+        label: Sections
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+            required: true
+          - name: list
+            label: Bullet points (optional)
+            type: string
+            list: true
+      - name: faqs
+        label: Questions and answers (optional)
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+      - name: author
+        label: Author
+        type: string
+        default: Adnan Khan
+      - name: readTime
+        label: Reading time
+        type: string
+        description: Leave blank to work it out automatically.
+      - name: metaTitle
+        label: Google title
+        type: string
+        description: Leave blank to use the title.
+      - name: metaDescription
+        label: Google description
+        type: text
+        description: Leave blank to use the short summary.
+
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: src/data/testimonials.json
+    format: json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: First name and last initial, for example Ahmad S.
+      - name: location
+        label: Location or client type
+        type: string
+        required: true
+      - name: text
+        label: Review
+        type: text
+        required: true
+        description: Copy the client's real words exactly.
+      - name: rating
+        label: Stars
+        type: number
+        required: true
+        default: 5
+        options:
+          min: 1
+          max: 5

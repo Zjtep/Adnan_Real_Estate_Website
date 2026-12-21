@@ -73,11 +73,13 @@ const BlogPostTemplate = ({ post, otherPosts, localHeroImage }: BlogPostTemplate
     <>
       <BlogPostHero post={post} localHeroImage={localHeroImage} />
       <BlogPostBody post={post} />
-      <FAQSection
-        heading="Frequently Asked Questions"
-        subheading={`Common questions I hear about ${post.category.toLowerCase()} in Cambridge and the Waterloo Region.`}
-        items={post.faqs}
-      />
+      {post.faqs.length > 0 && (
+        <FAQSection
+          heading="Frequently Asked Questions"
+          subheading={`Common questions I hear about ${post.category.toLowerCase()} in Cambridge and the Waterloo Region.`}
+          items={post.faqs}
+        />
+      )}
       <MoreArticles otherPosts={otherPosts} />
       <ContactCTA />
     </>

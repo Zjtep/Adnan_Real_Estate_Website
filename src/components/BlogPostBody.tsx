@@ -22,8 +22,8 @@ const BlogPostBody = ({ post }: BlogPostBodyProps) => {
               {post.intro}
             </p>
 
-            {post.sections.map((section) => (
-              <div key={section.heading} className="mb-8 sm:mb-10">
+            {post.sections.map((section, sectionIndex) => (
+              <div key={sectionIndex} className="mb-8 sm:mb-10">
                 <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-light text-[#0a131e] mb-4 sm:mb-5">
                   {section.heading}
                 </h2>
